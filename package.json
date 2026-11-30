@@ -1,0 +1,12 @@
+{
+  "name": "jopad-advisory",
+  "private": true,
+  "description": "JOPAD Advisory website. Static HTML/CSS/JS assembled by build/build.js.",
+  "scripts": {
+    "build": "node build/build.js",
+    "preview": "node build/build.js && npx --yes serve@14 dist -l 5050 -c ../build/serve.json"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

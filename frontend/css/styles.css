@@ -769,7 +769,9 @@ body,
   pointer-events: none;
 }
 
-.solutions-grid__card:hover {
+/* Lift only cards that are links. */
+a.solutions-grid__card:hover,
+.insight__card:hover {
   transform: translateY(-2px);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.09);
   border-color: rgba(15, 20, 23, 0.12);
@@ -805,11 +807,6 @@ body,
   color: #0f1417;
 }
 
-.sol-card__link {
-  font-size: 12.5px;
-  font-weight: 650;
-  color: var(--color-headings);
-}
 .solutions-grid__card-text {
   position: relative;
   z-index: 1;

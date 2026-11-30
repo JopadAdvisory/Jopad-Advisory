@@ -50,3 +50,12 @@ footerEmail.addEventListener("click", () => {
     }
 });
 
+
+// Close the mobile menu once a link is chosen (matters for same-page links
+// like /#solutions and /#about, where the page doesn't reload).
+const navToggle = document.getElementById("nav-toggle");
+document.querySelectorAll(".nav__link").forEach((link) => {
+    link.addEventListener("click", () => {
+        if (navToggle) navToggle.checked = false;
+    });
+});
