@@ -4,9 +4,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // Get slug from URL
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("slug");
-  const track = document.querySelector(".carousel-track");
-  const dotsContainer = document.querySelector(".carousel-dots");
-  let resizeTimeout;
+  const moreSection = document.querySelector(".more");
+  const carouselRoot = document.querySelector(".more .carousel");
+  const track = carouselRoot.querySelector(".carousel__track");
 
 
   if (!slug) {
@@ -14,16 +14,6 @@ document.addEventListener('DOMContentLoaded', function() {
   return;
   }
   
-  let currentIndex = 0;
-  let moreArticlesData = [];
-  function getItemsPerView() {
-    if (window.innerWidth < 768) return 1;
-    if (window.innerWidth < 1024) return 2;
-    return 3;
-  }
-
-  let itemsPerView = getItemsPerView();
-
   async function fetchArticle() {
     try {
       const res = await fetch(`${API_URL}/api/articles/${slug}`);
@@ -37,6 +27,9 @@ document.addEventListener('DOMContentLoaded', function() {
       renderArticle(article);
     } catch (err) {
       console.error("Error loading article:", err);
+    } finally {
+      // Reveal the page (hidden while loading to avoid layout shift).
+      document.querySelector(".wrapper").classList.remove("is-loading");
     }
   }
 
@@ -50,54 +43,17 @@ document.addEventListener('DOMContentLoaded', function() {
       
       const moreArticles = await res.json();
 
-      moreArticlesData = moreArticles;
+      if (!moreArticles.length) {
+        moreSection.hidden = true;
+        return;
+      }
 
       renderMoreArticles(moreArticles);
-      setupCarousel(moreArticles);
-      startAutoScroll();
+      JCarousel.create(carouselRoot);
     } catch (err) {
+      moreSection.hidden = true;
       console.error("Error loading article:", err);
     }
-  }
-
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimeout);
-
-    resizeTimeout = setTimeout(() => {
-      const oldItems = itemsPerView;
-      itemsPerView = getItemsPerView();
-
-      if (oldItems !== itemsPerView) {
-        handleResize();
-      }
-    }, 200);
-  }); 
-
-  function handleResize() {
-    const wrapper = track.parentElement;
-    const card = document.querySelector(".insight__card");
-
-    if (!card) return;
-
-    const cardWidth = card.offsetWidth + 20;
-
-    const currentScroll = wrapper.scrollLeft;
-    const oldIndex = Math.round(currentScroll / (cardWidth * itemsPerView));
-
-    setupCarousel(moreArticlesData);
-
-
-    const totalSlides = Math.ceil(moreArticlesData.length / itemsPerView);
-    currentIndex = Math.min(oldIndex, totalSlides - 1);
-
-    wrapper.scrollTo({
-      left: currentIndex * cardWidth * itemsPerView,
-      behavior: "auto"
-    });
-
-    updateDots(currentIndex);
-    stopAutoScroll();
-    startAutoScroll();
   }
 
   function calculateReadTime(htmlContent) {
@@ -221,8 +177,7 @@ document.addEventListener('DOMContentLoaded', function() {
               month: "long",
               year: "numeric"
           });
-          card.classList.add("insight__card");
-          card.classList.add("solutions-grid__card");
+          card.classList.add("insight__card", "solutions-grid__card", "carousel__slide");
           card.href = `/article.html?slug=${article.slug}`;
 
           card.innerHTML = `
@@ -232,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function() {
           
           <div class="insight__body">
             <div class="insight__header"> 
-              <h5 class="insight__category solutions-grid__card-text">${article.category}</h5>
+              <p class="insight__category solutions-grid__card-text">${article.category}</p>
               <span class="solutions-grid__card-text date">
                   <svg class="insight__ico"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M216 64C229.3 64 240 74.7 240 88L240 128L400 128L400 88C400 74.7 410.7 64 424 64C437.3 64 448 74.7 448 88L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 88C192 74.7 202.7 64 216 64zM216 176L160 176C151.2 176 144 183.2 144 192L144 240L496 240L496 192C496 183.2 488.8 176 480 176L216 176zM144 288L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 288L144 288z"/></svg>
                   <span>${formattedDate}</span>
@@ -265,103 +220,4 @@ document.addEventListener('DOMContentLoaded', function() {
   fetchMoreArticles();
 
 
-  function setupCarousel(moreArticles) {
-    if (!dotsContainer) return;
-
-    const totalSlides = Math.ceil(moreArticles.length / itemsPerView);
-
-    dotsContainer.innerHTML = "";
-
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement("span");
-      dot.classList.add("dot");
-
-      if (i === 0) dot.classList.add("active");
-
-      dot.addEventListener("click", () => {
-        currentIndex = i;
-        scrollToIndex(i);
-      });
-
-      dotsContainer.appendChild(dot);
-    }
-
-  }
-
-  function scrollToIndex(index) {
-    const wrapper = track.parentElement;
-    const card = document.querySelector(".insight__card");
-
-    if (!card) return;
-
-    const cardWidth = card.offsetWidth + 20;
-
-    wrapper.scrollTo({
-      left: index * cardWidth * itemsPerView,
-      behavior: "smooth"
-    });
-
-    updateDots(index);
-  }
-
-  function updateDots(index) {
-    const dots = document.querySelectorAll(".dot");
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === index);
-    });
-  }
-
-  track.parentElement.addEventListener("scroll", () => {
-    const wrapper = track.parentElement;
-    const card = document.querySelector(".insight__card");
-
-    if (!card) return;
-
-    const cardWidth = card.offsetWidth + 20;
-
-    const index = Math.round(wrapper.scrollLeft / (cardWidth * itemsPerView));
-
-    currentIndex = index;
-    updateDots(index);
-  });
-
-  let autoScrollInterval;
-
-  function startAutoScroll() {
-    stopAutoScroll() ;
-
-    autoScrollInterval = setInterval(() => {
-      const wrapper = track.parentElement;
-      const card = document.querySelector(".insight__card");
-
-      if (!card) return;
-
-      const cardWidth = card.offsetWidth + 20;
-      const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
-
-      if (wrapper.scrollLeft >= maxScroll - 5) {
-        wrapper.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        wrapper.scrollBy({
-          left: cardWidth * itemsPerView,
-          behavior: "smooth"
-        });
-      }
-    }, 5000);
-  }
-
-  function stopAutoScroll() {
-    clearInterval(autoScrollInterval);
-  }
-
-  const wrapperEl = track.parentElement;
-
-  if (wrapperEl) {
-    wrapperEl.addEventListener("mouseenter", stopAutoScroll);
-    wrapperEl.addEventListener("mouseleave", startAutoScroll);
-    wrapperEl.addEventListener("touchstart", stopAutoScroll);
-    wrapperEl.addEventListener("touchend", startAutoScroll);
-    wrapperEl.addEventListener("touchcancel", startAutoScroll);
-  }
 });

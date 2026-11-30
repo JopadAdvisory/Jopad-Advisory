@@ -3,7 +3,7 @@
   --background: oklch(0.995 0.002 250);
   --card: oklch(1 0 0);
   --muted: oklch(0.955 0.006 250);
-  --slate-section: oklch(0.58 0.018 250);
+  --slate-section: #4b5563; /* matches --color-band in styles.css */
   --slate-section-foreground: oklch(0.99 0.002 250);
   --ink: #111111;
   --ink-muted: #3f3f46;
@@ -39,7 +39,7 @@ button { font: inherit; }
   text-transform: uppercase; letter-spacing: 0.22em;
   color: var(--ink-muted);
 }
-.solutions-page__eyebrow--light { color: rgba(255,255,255,0.65); }
+.solutions-page__eyebrow--light { color: rgba(255,255,255,0.8); }
 .solutions-page__eyebrow-accent { color: var(--teal-accent); }
 .solutions-page__eyebrow-rule { display: inline-block; height: 1px; width: 2rem; background: var(--hairline); }
 .solutions-page__eyebrow--light .solutions-page__eyebrow-rule { background: rgba(255,255,255,0.25); }
@@ -216,7 +216,7 @@ button { font: inherit; }
   margin-top: 1.5rem; max-width: 32rem;
   font-size: 1rem; line-height: 1.7; color: var(--ink-muted);
 }
-.solutions-page__lead--light { color: rgba(255,255,255,0.75); max-width: 42rem; }
+.solutions-page__lead--light { color: rgba(255,255,255,0.85); max-width: 42rem; }
 
 
 .solutions-page__directory-item + .solutions-page__directory-item {
@@ -486,7 +486,7 @@ button { font: inherit; }
   display: flex; align-items: center; justify-content: space-between;
 }
 .solutions-page__timeline-step-num {
-  font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.6);
+  font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.8);
 }
 .solutions-page__timeline-step-rule { height: 1px; width: 2rem; background: var(--teal-accent); }
 .solutions-page__timeline-step-title {
@@ -495,7 +495,7 @@ button { font: inherit; }
 }
 .solutions-page__timeline-step-text {
   margin-top: 0.75rem;
-  font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.7);
+  font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.85);
 }
 
 /* =========================================================

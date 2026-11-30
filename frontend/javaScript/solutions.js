@@ -321,10 +321,10 @@
     let host = document.getElementById('whyList');
     host.innerHTML = WHY.map(function (v, i) {
       return '<div class="solutions-page__why-item">' +
-        '<div class="solutions-page__why-head">' +
+        '<dt class="solutions-page__why-head">' +
           '<span class="solutions-page__why-num">0' + (i + 1) + '</span>' +
-          '<dt class="solutions-page__why-title">' + v.title + '</dt>' +
-        '</div>' +
+          '<span class="solutions-page__why-title">' + v.title + '</span>' +
+        '</dt>' +
         '<dd class="solutions-page__why-text">' + v.body + '</dd>' +
       '</div>';
     }).join('');

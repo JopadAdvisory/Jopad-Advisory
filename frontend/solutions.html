@@ -70,10 +70,7 @@
   />
 
   <!-- Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Styles -->
   <link rel="stylesheet" href="./css/normalize.css" />
@@ -97,7 +94,9 @@
         <a class="brand" href="/" aria-label="JOPAD Home">
           <img
             class="brand__name"
-            src="images/jopad-advisory-optimized.webp"
+            src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
             alt="JOPAD"
           />
         </a>
@@ -106,8 +105,8 @@
         <label
           class="nav-toggle-label"
           for="nav-toggle"
-          aria-label="Open menu"
         >
+          <span class="sr-only">Open menu</span>
           <span class="nav-toggle-icon" aria-hidden="true"></span>
         </label>
 
@@ -118,9 +117,7 @@
               <label
                 class="nav__panel-close"
                 for="nav-toggle"
-                aria-label="Close menu"
-              >✕</label
-              >
+              ><span class="sr-only">Close menu</span><span aria-hidden="true">✕</span></label>
             </div>
 
             <a class="nav__link" href="/">Home</a>
@@ -149,6 +146,7 @@
       </div>
     </div>
 </header>
+<main>
 <!-- HERO -->
 <section class="solutions-page__hero" id="solutions-hero">
   <div class="solutions-page__hero-blob solutions-page__hero-blob--teal"></div>
@@ -300,6 +298,7 @@
   </div>
 </section>
 
+</main>
 
   <!-- FOOTER -->
   <footer class="footer" id="footer" aria-label="Site footer">
@@ -313,7 +312,9 @@
           <a class="footer__logo-link" href="/" aria-label="JOPAD Home">
             <img
               class="footer__logo"
-              src="images/jopad-advisory-optimized.webp"
+              src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
               alt="JOPAD"
             />
           </a>

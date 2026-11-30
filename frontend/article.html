@@ -28,18 +28,14 @@
   >
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
 
   <!-- CSS -->
   <link rel="stylesheet" href="./css/normalize.css">
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/insights.css">
+  <link rel="stylesheet" href="./css/carousel.css">
   <link rel="stylesheet" href="./css/article.css">
 
   <!-- Open Graph -->
@@ -101,7 +97,7 @@
 </script>
 </head>
 <body>
-  <div class="wrapper">
+  <div class="wrapper is-loading">
     <!-- HERO -->
     <header class="site-hero" id="top">
       <span class="bg" aria-hidden="true"></span>
@@ -113,7 +109,9 @@
             <a class="brand" href="/" aria-label="JOPAD Home">
               <img
                 class="brand__name"
-                src="images/jopad-advisory-optimized.webp"
+                src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                 alt="JOPAD"
               />
             </a>
@@ -122,8 +120,8 @@
             <label
               class="nav-toggle-label"
               for="nav-toggle"
-              aria-label="Open menu"
             >
+              <span class="sr-only">Open menu</span>
               <span class="nav-toggle-icon" aria-hidden="true"></span>
             </label>
 
@@ -134,9 +132,7 @@
                   <label
                     class="nav__panel-close"
                     for="nav-toggle"
-                    aria-label="Close menu"
-                  >✕</label
-                  >
+                  ><span class="sr-only">Close menu</span><span aria-hidden="true">✕</span></label>
                 </div>
 
                 <a class="nav__link" href="/">Home</a>
@@ -202,15 +198,20 @@
       </section>
 
       <section class="more" aria-label="More insights">
-        <div class="container carousel" id="moreInsights">
-          <h1 class="more__heading" id="articleTitle2">More Insights</h1>
+        <div class="container" id="moreInsights">
+          <h2 class="more__heading">More Insights</h2>
           <span class="hero__accent" aria-hidden="true"></span>
 
-          <div class="carousel-wrapper">
-            <div class="carousel-track"></div>
+          <div
+            class="carousel"
+            data-carousel
+            data-carousel-label="Related insights"
+            data-carousel-autoplay="7000"
+          >
+            <div class="carousel__viewport">
+              <div class="carousel__track"></div>
+            </div>
           </div>
-
-          <div class="carousel-dots"></div>
         </div>
       </section>
     </main>
@@ -229,7 +230,9 @@
                 <a class="footer__logo-link" href="/" aria-label="JOPAD Home">
                 <img
                     class="footer__logo"
-                    src="images/jopad-advisory-optimized.webp"
+                    src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                     alt="JOPAD"
                 />
                 </a>
@@ -300,6 +303,7 @@
   </div>
 
   <script src="./javaScript/general.js"></script>
+  <script src="./javaScript/carousel.js"></script>
   <script src="./javaScript/article.js"></script>
 </body>
 </html>

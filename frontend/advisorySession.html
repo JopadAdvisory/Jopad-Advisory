@@ -221,16 +221,8 @@
        PERFORMANCE
   =============================== -->
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  />
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  />
 
 
   <!-- ==============================
@@ -249,7 +241,7 @@
 
   <link
     rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    href="/vendor/flatpickr-4.6.13/flatpickr.min.css"
   />
 
   <link
@@ -329,7 +321,9 @@
             <a class="brand" href="/" aria-label="JOPAD Home">
               <img
                 class="brand__name"
-                src="images/jopad-advisory-optimized.webp"
+                src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                 alt="JOPAD"
               />
             </a>
@@ -338,8 +332,8 @@
             <label
               class="nav-toggle-label"
               for="nav-toggle"
-              aria-label="Open menu"
             >
+              <span class="sr-only">Open menu</span>
               <span class="nav-toggle-icon" aria-hidden="true"></span>
             </label>
 
@@ -350,9 +344,7 @@
                   <label
                     class="nav__panel-close"
                     for="nav-toggle"
-                    aria-label="Close menu"
-                  >✕</label
-                  >
+                  ><span class="sr-only">Close menu</span><span aria-hidden="true">✕</span></label>
                 </div>
 
                 <a class="nav__link" href="/">Home</a>
@@ -390,7 +382,7 @@
         >
         <div class="welcome-wrapper">
             <div class="welcome-body">
-                    <h4 class="welcome-head">Welcome to JOPAD'S Advisory Booking Page</h4>
+                    <h1 class="welcome-head">Welcome to JOPAD'S Advisory Booking Page</h1>
                     <p>
                         Please use this page to schedule a consultation with our advisory team.
                     </p>
@@ -422,7 +414,11 @@
                 <div class="welcome-image-container">
                     <img 
                       class="welcome-image"
-                      src="./images/intake-image.webp" 
+                      src="./images/intake-image-1152.webp"
+                      srcset="./images/intake-image-768.webp 768w, ./images/intake-image-1152.webp 1152w, ./images/intake-image.webp 1536w"
+                      sizes="(min-width: 64rem) 50vw, 100vw"
+                      width="1536"
+                      height="1024"
                       alt="Professional advisory workspace with documents, laptop, and desk lamp"
                     >
                 </div>
@@ -690,7 +686,9 @@
               <a class="footer__logo-link" href="/#about" aria-label="JOPAD Home">
                 <img
                   class="footer__logo"
-                  src="images/jopad-advisory-optimized.webp"
+                  src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                   alt="JOPAD"
                 />
               </a>
@@ -758,7 +756,7 @@
           </section>
         </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="/vendor/flatpickr-4.6.13/flatpickr.min.js"></script>
     <script src="./javaScript/general.js"></script>
     <script src="./javaScript/advisorySession.js"></script>
 </body>

@@ -99,6 +99,8 @@ body {
 .insight__category {
     text-transform: uppercase;
     color: var(--color-accent);
+    font-weight: 700;
+    text-wrap: wrap;
 }
 .date {
     display: flex;
@@ -137,4 +139,45 @@ body {
     .insights__grid {
         grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     }
+}
+
+/* Loading placeholders shown until the articles arrive. They take roughly the
+   space of real cards so the footer stays put (no layout shift). */
+.insight-skeleton {
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(15, 20, 23, 0.08);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+.insight-skeleton__img,
+.insight-skeleton__line {
+    background: linear-gradient(90deg, rgba(15, 20, 23, 0.06) 25%, rgba(15, 20, 23, 0.11) 50%, rgba(15, 20, 23, 0.06) 75%) 0 0 / 200% 100%;
+    animation: insight-loading 1.4s ease-in-out infinite;
+}
+.insight-skeleton__img {
+    aspect-ratio: 16 / 9;
+}
+.insight-skeleton__body {
+    display: grid;
+    gap: 14px;
+    padding: 20px 20px 28px;
+}
+.insight-skeleton__line {
+    height: 12px;
+    border-radius: 6px;
+}
+.insight-skeleton__line--short {
+    width: 55%;
+}
+.insight-skeleton__line--title {
+    height: 22px;
+    width: 85%;
+}
+@keyframes insight-loading {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+.insights__grid--error {
+    min-height: 100vh;
 }

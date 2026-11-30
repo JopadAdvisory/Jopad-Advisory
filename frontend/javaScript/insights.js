@@ -14,6 +14,15 @@ document.addEventListener("DOMContentLoaded", () => {
             renderArticles(allArticles);
         } catch (err) {
             console.error("Error fetching articles:", err);
+            container.innerHTML = `
+                <div class="no-result solutions-grid__card-text">
+                    Insights could not be loaded right now. Please refresh the page to try again.
+                </div>
+            `;
+            // Keep the space the placeholders used so the footer doesn't jump.
+            container.classList.add("insights__grid--error");
+        } finally {
+            container.removeAttribute("aria-busy");
         }
     }
 
@@ -39,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             card.classList.add("insight__card");
             card.classList.add("solutions-grid__card");
-            card.href = `/frontend/article.html?slug=${article.slug}`;
+            card.href = `/article.html?slug=${article.slug}`;
 
             card.innerHTML = `
             <div class="insight__img"> 
@@ -47,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
            
             <div class="insight__header"> 
-                <h5 class="insight__category solutions-grid__card-text">${article.category}</h5>
+                <p class="insight__category solutions-grid__card-text">${article.category}</p>
                 <span class="solutions-grid__card-text date">
                     <svg class="insight__ico"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M216 64C229.3 64 240 74.7 240 88L240 128L400 128L400 88C400 74.7 410.7 64 424 64C437.3 64 448 74.7 448 88L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 88C192 74.7 202.7 64 216 64zM216 176L160 176C151.2 176 144 183.2 144 192L144 240L496 240L496 192C496 183.2 488.8 176 480 176L216 176zM144 288L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 288L144 288z"/></svg>
                     <span>${formattedDate}</span>
@@ -60,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p class="insight__summary solutions-grid__card-text">${article.summary}</p>
 
                 <div class="insight__actions">
-                    <a href="/frontend/article.html?slug=${article.slug}" class="nav__link read-btn">
+                    <a href="/article.html?slug=${article.slug}" class="nav__link read-btn">
                         Read More →
                     </a>
 
