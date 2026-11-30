@@ -400,6 +400,7 @@ body,
     max-width: 220px;
   }
 
+  .nav-toggle,
   .nav-toggle-label {
     display: none;
   }

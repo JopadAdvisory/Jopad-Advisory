@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>document.documentElement.classList.add("js");</script>
 
   <meta
     name="viewport"
@@ -35,6 +34,7 @@
   <!-- CSS -->
   <link rel="stylesheet" href="./css/normalize.css">
   <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/carousel.css">
   <link rel="stylesheet" href="./css/testimonials.css">
 
   <!-- Open Graph -->
@@ -176,9 +176,16 @@
 
     <main class=" insights-body">
         <section class="testimonials" aria-label="client experiences">
-            <div class="container testimonials-container">
-                <div class="testimonials-track">
-                    <article class="testimonials-card">
+            <div class="container">
+                <div
+                    class="carousel carousel--centered testimonials-carousel"
+                    data-carousel
+                    data-carousel-label="Client testimonials"
+                    data-carousel-autoplay="6000"
+                >
+                <div class="carousel__viewport">
+                <div class="carousel__track">
+                    <article class="testimonials-card carousel__slide">
                         <div class="testimonial-card-body">
                             <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
 
@@ -214,7 +221,7 @@
                         </footer>
                     </article>
 
-                    <article class="testimonials-card">
+                    <article class="testimonials-card carousel__slide">
                         <div class="testimonial-card-body">
                             <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
 
@@ -255,7 +262,7 @@
                         </footer>
                     </article>
 
-                    <article class="testimonials-card">
+                    <article class="testimonials-card carousel__slide">
                         <div class="testimonial-card-body">
                             <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
 
@@ -291,7 +298,7 @@
                         </footer>
                     </article>
 
-                    <article class="testimonials-card">
+                    <article class="testimonials-card carousel__slide">
                         <div class="testimonial-card-body">
                             <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
 
@@ -328,7 +335,7 @@
                     </article>
 
 
-                    <article class="testimonials-card">
+                    <article class="testimonials-card carousel__slide">
                         <div class="testimonial-card-body">
                             <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
 
@@ -364,8 +371,9 @@
                         </footer>
                     </article>
                 </div>
+                </div>
+                </div>
             </div>
-            <div class="testimonials-dots" id="p"></div>
         </section>
 
         <section>
@@ -513,6 +521,6 @@
         </div>
     </footer>
     <script src="./javaScript/general.js"></script>
-    <script src="./javaScript/testi.js"></script>
+    <script src="./javaScript/carousel.js"></script>
 </body>
 </html>

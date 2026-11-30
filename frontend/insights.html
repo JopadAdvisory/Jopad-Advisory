@@ -242,8 +242,36 @@
                     >
                 </div>
             </header>
-            <article class="insights__grid container">
-            
+            <h2 class="sr-only">Latest insights</h2>
+            <article class="insights__grid container" aria-busy="true">
+                <!-- Loading placeholders, replaced by insights.js -->
+                <div class="insight-skeleton" aria-hidden="true">
+                    <div class="insight-skeleton__img"></div>
+                    <div class="insight-skeleton__body">
+                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
+                        <div class="insight-skeleton__line insight-skeleton__line--title"></div>
+                        <div class="insight-skeleton__line"></div>
+                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
+                    </div>
+                </div>
+                <div class="insight-skeleton" aria-hidden="true">
+                    <div class="insight-skeleton__img"></div>
+                    <div class="insight-skeleton__body">
+                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
+                        <div class="insight-skeleton__line insight-skeleton__line--title"></div>
+                        <div class="insight-skeleton__line"></div>
+                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
+                    </div>
+                </div>
+                <div class="insight-skeleton" aria-hidden="true">
+                    <div class="insight-skeleton__img"></div>
+                    <div class="insight-skeleton__body">
+                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
+                        <div class="insight-skeleton__line insight-skeleton__line--title"></div>
+                        <div class="insight-skeleton__line"></div>
+                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
+                    </div>
+                </div>
             </article>
         </section>
     </main>

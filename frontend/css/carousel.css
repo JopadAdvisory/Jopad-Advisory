@@ -1,0 +1,255 @@
+/* =========================================================
+   CAROUSEL (shared component, see javaScript/carousel.js)
+   Slides per view and gap are set with custom properties, so each page
+   can tune them without touching the component:
+     --carousel-per-view, --carousel-gap
+========================================================= */
+
+.carousel {
+  --carousel-per-view: 1.12; /* mobile: one card plus a peek of the next */
+  --carousel-gap: 16px;
+  --carousel-fade: 24px;
+  position: relative;
+}
+
+@media (min-width: 700px) {
+  .carousel { --carousel-per-view: 2; --carousel-gap: 20px; }
+}
+
+@media (min-width: 1024px) {
+  .carousel { --carousel-per-view: 3; --carousel-gap: 24px; }
+}
+
+/* Viewport: native horizontal scrolling with snap points. The padding gives
+   card shadows and the hover lift room so they are not clipped. */
+.carousel__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 16px 4px 36px;
+  margin: -16px -4px -36px;
+  scroll-padding-inline: 4px;
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* On phones the next card peeks in from the right; fade just that sliver.
+   The fade is narrower than the peek, so it never touches the main card. */
+@media (max-width: 699px) {
+  .carousel:not(.carousel--static):not(.carousel--at-end) .carousel__viewport {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--carousel-fade)), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--carousel-fade)), transparent 100%);
+  }
+}
+
+.carousel__track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--carousel-gap);
+}
+
+.carousel .carousel__slide {
+  flex: 0 0 calc((100% - (var(--carousel-per-view) - 1) * var(--carousel-gap)) / var(--carousel-per-view));
+  min-width: 0;
+  max-width: none;
+  scroll-snap-align: start;
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+@media (hover: hover) {
+  .carousel .carousel__slide:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.09);
+    border-color: rgba(15, 20, 23, 0.12);
+  }
+}
+
+/* ---- Controls ---- */
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 28px;
+}
+
+.carousel--static .carousel__controls {
+  display: none;
+}
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Each dot is a 24px-tall tap target; the visible pill is drawn inside. */
+.carousel__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: width 320ms ease;
+}
+
+.carousel__dot.is-active {
+  width: 48px;
+}
+
+.carousel__dot-pill {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 20, 23, 0.18);
+  overflow: hidden;
+  transition: width 320ms ease, background-color 320ms ease;
+}
+
+.carousel__dot:hover .carousel__dot-pill {
+  background: rgba(15, 20, 23, 0.32);
+}
+
+.carousel__dot.is-active .carousel__dot-pill {
+  width: 36px;
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* The active pill fills up while autoplay counts down to the next slide. */
+.carousel__dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.carousel__dot.is-active .carousel__dot-fill {
+  transform: scaleX(1);
+}
+
+.carousel--playing .carousel__dot.is-active .carousel__dot-fill {
+  animation: carousel-progress var(--carousel-autoplay, 6000ms) linear forwards;
+}
+
+@keyframes carousel-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.carousel__count {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+  color: #565d6b;
+  white-space: nowrap;
+}
+
+.carousel__count-current {
+  color: var(--color-headings);
+  font-weight: 700;
+}
+
+.carousel__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(15, 20, 23, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-headings);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.carousel__btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel__btn--pause svg path {
+  fill: none;
+}
+
+.carousel--paused .carousel__btn--pause svg path {
+  fill: currentColor;
+  stroke-width: 1.2;
+}
+
+.carousel__btn:hover {
+  background: var(--color-headings);
+  border-color: var(--color-headings);
+  color: #fff;
+}
+
+.carousel__btn:active {
+  transform: scale(0.94);
+}
+
+.carousel__btn--pause {
+  width: 36px;
+  height: 36px;
+  box-shadow: none;
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-secondary);
+}
+
+.carousel__btn--pause svg {
+  width: 16px;
+  height: 16px;
+}
+
+.carousel__btn--pause:hover {
+  background: rgba(15, 20, 23, 0.06);
+  border-color: transparent;
+  color: var(--color-headings);
+}
+
+/* Centered variant (used on the testimonials page). */
+.carousel--centered .carousel__controls {
+  justify-content: center;
+}
+
+.carousel--centered .carousel__dots {
+  flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__viewport { scroll-behavior: auto; }
+  .carousel .carousel__slide,
+  .carousel__dot,
+  .carousel__dot-pill,
+  .carousel__btn { transition: none; }
+}

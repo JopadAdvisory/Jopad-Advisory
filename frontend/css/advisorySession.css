@@ -146,7 +146,11 @@ h3 {
 }
 .booking,
 .duration-text,
+/* The page's main heading; sized to keep its original (h4) look. */
 .welcome-head {
+  margin: 1.33em 0;
+  font-size: 1em;
+  font-weight: 700;
   color: var(--color-headings);
 }
 .booking {
