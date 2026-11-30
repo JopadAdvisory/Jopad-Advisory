@@ -65,46 +65,6 @@ body {
     align-items: center;
     margin-inline: auto;
 }
-/* While the article loads from the API, reserve roughly the space it will
-   take (with a subtle placeholder) so the page does not jump when it arrives. */
-#articleCategory:empty,
-#articleTitle:empty {
-    border-radius: 8px;
-    background: linear-gradient(90deg, rgba(15, 20, 23, 0.06) 25%, rgba(15, 20, 23, 0.11) 50%, rgba(15, 20, 23, 0.06) 75%) 0 0 / 200% 100%;
-    animation: article-loading 1.4s ease-in-out infinite;
-}
-#articleCategory:empty {
-    width: 14rem;
-    max-width: 70%;
-    height: 1.2em;
-    margin-block: 10px;
-}
-#articleTitle:empty {
-    height: calc(3 * 0.98em);
-    max-width: 90%;
-}
-#articleContent:empty {
-    min-height: 100vh;
-}
-/* Until the article arrives only the back link and the placeholders show;
-   everything else appears once, in its final position (no layout shift). */
-.is-loading .hero__accent,
-.is-loading .hero__subtitle,
-.is-loading .download,
-.is-loading main {
-    visibility: hidden;
-}
-@media (min-width: 768px) {
-    #articleTitle:empty {
-        height: calc(2 * 0.98em);
-        max-width: 70%;
-    }
-}
-@keyframes article-loading {
-    from { background-position: 100% 0; }
-    to { background-position: -100% 0; }
-}
-
 /* More Insights carousel (component styles live in carousel.css) */
 .more {
     padding: 48px 0 72px;
@@ -117,24 +77,6 @@ body {
 }
 .more .carousel {
     margin-top: 32px;
-}
-/* Hold the carousel's height while its cards load (avoids a layout shift). */
-.more .carousel__track:empty {
-    min-height: 440px;
-}
-.more .insight__img {
-    height: auto;
-    aspect-ratio: 16 / 10;
-}
-/* Equal-height cards with the actions lined up along the bottom. */
-.more .insight__body,
-.more .insight__content {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-}
-.more .insight__actions {
-    margin-top: auto;
 }
 .heading {
     font-weight: 600;

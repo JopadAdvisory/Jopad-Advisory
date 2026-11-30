@@ -1,95 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <!--
+    Article page template. build/build.js creates one page per article at
+    /insights/<slug> and fills in the double-bracket placeholders.
+  -->
+  <title>[[title]] | JOPAD Insights</title>
+  <meta name="description" content="[[description]]" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="[[url]]" />
 
-  <!-- SEO -->
-  <title>JOPAD Insights</title>
-
-  <meta
-    name="description"
-    content="Insights from Jogos Partners & Advisory (LP) on legal, regulatory, compliance, governance, licensing, contracts, and risk."
-  >
-
-  <meta
-    name="robots"
-    content="index, follow"
-  >
-
-  <!-- Canonical -->
-  <link
-    rel="canonical"
-    href="https://jopadconsulting.com/article.html"
-  >
-
-  <!-- Fonts -->
   <!-- Shared head: icons, font, base CSS, analytics (frontend/partials/head.html) -->
   <!-- @include head -->
+  <link rel="preload" href="[[image]]" as="image" fetchpriority="high" />
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="/css/insights.css">
-  <link rel="stylesheet" href="/css/carousel.css">
-  <link rel="stylesheet" href="/css/article.css">
+  <link rel="stylesheet" href="/css/insights.css" />
+  <link rel="stylesheet" href="/css/carousel.css" />
+  <link rel="stylesheet" href="/css/article.css" />
 
   <!-- Open Graph -->
-  <meta property="og:type" content="article">
-
-  <meta
-    property="og:site_name"
-    content="JOPAD"
-  >
-
-  <meta
-    property="og:title"
-    content="JOPAD Insights"
-  >
-
-  <meta
-    property="og:description"
-    content="Legal, regulatory, compliance, governance, licensing, contracts, and risk insights from JOPAD."
-  >
-
-  <meta
-    property="og:url"
-    content="https://jopadconsulting.com/article.html"
-  >
-
-  <meta
-    property="og:image"
-    content="https://jopadconsulting.com/images/preview.jpg"
-  >
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="JOPAD Advisory" />
+  <meta property="og:locale" content="en_NG" />
+  <meta property="og:title" content="[[title]]" />
+  <meta property="og:description" content="[[description]]" />
+  <meta property="og:url" content="[[url]]" />
+  <meta property="og:image" content="[[imageAbsolute]]" />
+  <meta property="article:published_time" content="[[datePublished]]" />
+  <meta property="article:modified_time" content="[[dateModified]]" />
+  <meta property="article:section" content="[[category]]" />
 
   <!-- Twitter / X -->
-  <meta
-    name="twitter:card"
-    content="summary_large_image"
-  >
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@JopadAdvisory" />
+  <meta name="twitter:title" content="[[title]]" />
+  <meta name="twitter:description" content="[[description]]" />
+  <meta name="twitter:image" content="[[imageAbsolute]]" />
 
-  <meta
-    name="twitter:title"
-    content="JOPAD Insights"
-  >
-
-  <meta
-    name="twitter:description"
-    content="Legal, regulatory, compliance, governance, licensing, contracts, and risk insights from JOPAD."
-  >
-
-  <meta
-    name="twitter:image"
-    content="https://jopadconsulting.com/images/preview.jpg"
-  >
+  <script type="application/ld+json">[[jsonLd]]</script>
 </head>
 <body>
-  <div class="wrapper is-loading">
+  <div class="wrapper">
     <!-- HERO -->
     <header class="site-hero" id="top">
-      <span class="bg" aria-hidden="true"></span>
+      <span class="bg" aria-hidden="true" style="background-image: url('[[image]]')"></span>
       <span class="site-hero__overlay" aria-hidden="true"></span>
 
       <div class="container">
@@ -98,17 +55,17 @@
         <div class="hero-container">
           <section class="hero" aria-label="Hero content">
             <a class="nav__link art-btn" href="/insights.html">← Back to Insights</a>
-            <h5 class="hero__title--light" id="articleCategory"></h5>
-            <h1 class="hero__title" id="articleTitle"></h1>
+            <h5 class="hero__title--light" id="articleCategory">[[category]]</h5>
+            <h1 class="hero__title" id="articleTitle">[[title]]</h1>
             
             <span class="hero__accent" aria-hidden="true"></span>
             
             <p class="hero__subtitle solutions-grid__card-text">
               <span>Jogos Partners & Advisory LP (JOPAD) |</span>
-              <span id="articleDate"></span>
-              <span id="articleRead">6 min read</span>
+              <span id="articleDate"><time datetime="[[datePublished]]">[[dateDisplay]]</time> |</span>
+              <span id="articleRead">[[readTime]]</span>
             </p>
-            <a href="" target="_blank" class="nav__link nav__link--button btn--primary art-btn download articlePdf" download>
+            <a href="[[pdfUrl]]" target="_blank" rel="noopener" class="nav__link nav__link--button btn--primary art-btn download articlePdf" download>
               <svg class="download-icon1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z"/></svg>
               <span>Download PDF</span>
             </a>
@@ -120,10 +77,12 @@
     <main>
       <section class="container text" aria-label="Article content">
         <div>
-          <div class="text-container" id="articleContent"></div>
+          <div class="text-container" id="articleContent">
+[[content]]
+          </div>
           <div class="art-footer">
             <p class="hero__subtitle solutions-grid__card-text">Found this useful? Take it with you.</p>
-            <a href="" target="_blank" class="nav__link nav__link--button btn--ghost art-btn articlePdf" download>
+            <a href="[[pdfUrl]]" target="_blank" rel="noopener" class="nav__link nav__link--button btn--ghost art-btn articlePdf" download>
               <svg class="download-icon2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z"/></svg>
               <span>Download PDF</span>
             </a>
@@ -143,7 +102,9 @@
             data-carousel-autoplay="7000"
           >
             <div class="carousel__viewport">
-              <div class="carousel__track"></div>
+              <div class="carousel__track">
+[[moreCards]]
+              </div>
             </div>
           </div>
         </div>
@@ -156,6 +117,5 @@
 
   <script src="/javaScript/general.js"></script>
   <script src="/javaScript/carousel.js"></script>
-  <script src="/javaScript/article.js"></script>
 </body>
 </html>

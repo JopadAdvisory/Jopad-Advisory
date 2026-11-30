@@ -131,74 +131,58 @@
                     <button 
                         type="button" 
                         class="nav__link nav__link--button btn--ghost button active"
+                        aria-pressed="true"
                         data-filter="All"
                     >All</button>
                     <button 
                         type="button" 
                         class="nav__link nav__link--button button btn--ghost"
+                        aria-pressed="false"
                         data-filter="Compliance - Advisory Memorandum"
                     >Compliance</button>
                     <button 
                         type="button" 
                         class="nav__link nav__link--button button btn--ghost"
+                        aria-pressed="false"
                         data-filter="Licensing - Advisory Memorandum"
                     >Licensing</button>
                     <button 
                         type="button" 
                         class="nav__link nav__link--button button btn--ghost"
+                        aria-pressed="false"
                         data-filter="Governance - Advisory Memorandum"
                     >Governance</button>
                     <button 
                         type="button" 
                         class="nav__link nav__link--button button btn--ghost"
+                        aria-pressed="false"
                         data-filter="Data Protection - Advisory Memorandum"
                     >Data Protection</button>
                     <button 
                         type="button" 
                         class="nav__link nav__link--button button btn--ghost"
+                        aria-pressed="false"
                         data-filter="Contracts - Advisory Memorandum"
                     >Contracts</button>
                     </div>
-                    <input 
-                        type="text" 
+                    <input
+                        type="search"
                         id="search"
                         class="intake__input search"
                         name="insights"
                         placeholder="Search insights..."
+                        aria-label="Search insights"
+                        aria-controls="insights-status"
                     >
                 </div>
             </header>
             <h2 class="sr-only">Latest insights</h2>
-            <article class="insights__grid container" aria-busy="true">
-                <!-- Loading placeholders, replaced by insights.js -->
-                <div class="insight-skeleton" aria-hidden="true">
-                    <div class="insight-skeleton__img"></div>
-                    <div class="insight-skeleton__body">
-                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
-                        <div class="insight-skeleton__line insight-skeleton__line--title"></div>
-                        <div class="insight-skeleton__line"></div>
-                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
-                    </div>
-                </div>
-                <div class="insight-skeleton" aria-hidden="true">
-                    <div class="insight-skeleton__img"></div>
-                    <div class="insight-skeleton__body">
-                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
-                        <div class="insight-skeleton__line insight-skeleton__line--title"></div>
-                        <div class="insight-skeleton__line"></div>
-                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
-                    </div>
-                </div>
-                <div class="insight-skeleton" aria-hidden="true">
-                    <div class="insight-skeleton__img"></div>
-                    <div class="insight-skeleton__body">
-                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
-                        <div class="insight-skeleton__line insight-skeleton__line--title"></div>
-                        <div class="insight-skeleton__line"></div>
-                        <div class="insight-skeleton__line insight-skeleton__line--short"></div>
-                    </div>
-                </div>
-            </article>
+            <div class="insights__grid container">
+                <!-- Article cards are added here by the build (build/articles.js) -->
+                <!-- @articles-grid -->
+                <p class="no-result solutions-grid__card-text" hidden>No articles match your search.</p>
+            </div>
+            <p class="sr-only" aria-live="polite" id="insights-status"></p>
         </section>
     </main>
 

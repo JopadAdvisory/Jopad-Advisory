@@ -12,18 +12,22 @@
  *        <!-- @include nav active="insights" -->
  *        <!-- @include footer -->
  *      Edit frontend/partials/*.html once and every page gets the change.
- *   3. Fails (so Vercel keeps the previous deployment) if a page references a
- *      partial or placeholder that doesn't exist.
+ *   3. Builds the Insights articles (build/articles.js): one page per article
+ *      at /insights/<slug> from frontend/templates/article.html, the cards on
+ *      insights.html (<!-- @articles-grid -->), and sitemap.xml.
+ *   4. Fails (so Vercel keeps the previous deployment) if a page references a
+ *      partial or placeholder that doesn't exist, or articles can't be loaded.
  */
 const fs = require("fs");
 const path = require("path");
 const config = require("./site.config");
+const articles = require("./articles");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "frontend");
 const OUT = path.join(ROOT, "dist");
 const PARTIALS = path.join(SRC, "partials");
-const SKIP = new Set(["partials", "templates", "package-lock.json"]);
+const SKIP = new Set(["partials", "templates", "package-lock.json", "sitemap.xml"]);
 
 const vars = {
   solutionsHref: config.solutionsPageLive ? "/solutions.html" : "/#solutions",
@@ -61,8 +65,11 @@ function renderIncludes(html, where) {
   });
 }
 
+let articleList = [];
+
 function processPage(html, where) {
-  const out = fillPlaceholders(renderIncludes(html, where), {}, where);
+  let out = fillPlaceholders(renderIncludes(html, where), {}, where);
+  out = out.replace(/^[ \t]*<!--\s*@articles-grid\s*-->[ \t]*$/m, () => articles.renderGrid(articleList));
   const leftover = out.match(/<!--\s*@include[^>]*-->|\{\{[^}]*\}\}/);
   if (leftover) throw new Error(`Unprocessed marker in ${where}: ${leftover[0]}`);
   return out;
@@ -82,20 +89,54 @@ function copyDir(from, to) {
   }
 }
 
-function main() {
+// ---------- articles + sitemap ----------
+function buildArticles() {
+  const template = processPage(fs.readFileSync(path.join(SRC, "templates", "article.html"), "utf8"), "frontend/templates/article.html");
+  const dir = path.join(OUT, "insights");
+  fs.mkdirSync(dir, { recursive: true });
+  for (const a of articleList) {
+    fs.writeFileSync(path.join(dir, a.slug + ".html"), articles.renderArticlePage(template, a, articleList, config.siteUrl));
+  }
+}
+
+function writeSitemap() {
+  const pages = [
+    { loc: "/", priority: "1.0", changefreq: "monthly" },
+    { loc: "/insights.html", priority: "0.8", changefreq: "weekly" },
+    { loc: "/testimonials.html", priority: "0.7", changefreq: "monthly" },
+    { loc: "/advisorySession.html", priority: "0.8", changefreq: "monthly" },
+  ];
+  if (config.solutionsPageLive) pages.push({ loc: "/solutions.html", priority: "0.8", changefreq: "monthly" });
+  for (const a of articleList) {
+    pages.push({ loc: articles.articlePath(a), priority: "0.7", changefreq: "yearly", lastmod: a.modified.toISOString().slice(0, 10) });
+  }
+  const urls = pages.map((p) => [
+    "  <url>",
+    `    <loc>${config.siteUrl}${p.loc}</loc>`,
+    p.lastmod ? `    <lastmod>${p.lastmod}</lastmod>` : null,
+    `    <changefreq>${p.changefreq}</changefreq>`,
+    `    <priority>${p.priority}</priority>`,
+    "  </url>",
+  ].filter(Boolean).join("\n"));
+  fs.writeFileSync(path.join(OUT, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+}
+
+async function main() {
   const started = Date.now();
+  articleList = await articles.loadArticles(config.apiUrl);
   fs.rmSync(OUT, { recursive: true, force: true });
   copyDir(SRC, OUT);
-  console.log(`Built dist/ in ${Date.now() - started}ms`);
+  buildArticles();
+  writeSitemap();
+  console.log(`Built dist/ with ${articleList.length} articles in ${Date.now() - started}ms`);
 }
 
 module.exports = { processPage, vars, config, ROOT, SRC, OUT };
 
 if (require.main === module) {
-  try {
-    main();
-  } catch (err) {
+  main().catch((err) => {
     console.error("\nBuild failed:", err.message, "\n");
     process.exit(1);
-  }
+  });
 }
