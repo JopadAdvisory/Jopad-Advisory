@@ -1,20 +1,23 @@
 /*
  * Advisory session booking (advisorySession.html).
- * Four steps: duration -> date -> time -> details. Progress is kept in
- * sessionStorage so a refresh doesn't lose it. Uses form-feedback.js.
+ * Four steps: session -> date -> time -> details, with a live summary,
+ * a step tracker and animated transitions. Uses form-feedback.js.
  */
 const API_URL = "https://jopad-backend.onrender.com";
 const page = document.getElementsByClassName("section");
 const form = document.querySelector(".advisory__form");
 const submitButton = form.querySelector("button[type='submit']");
-const durationText = document.querySelectorAll(".duration-text");
-const durationIndicator = document.querySelectorAll(".duration-indicator");
 const day = document.getElementById("day");
-const fullDate = document.getElementById("full-date");
 const bodyDuration = document.getElementById("body-duration");
 const dateField = document.getElementById("date-field");
 const calendarHost = document.querySelector(".calender-container");
 const slotsHost = document.getElementById("time-slots");
+const stage = document.querySelector(".bk-stage");
+const stepButtons = document.querySelectorAll(".bk-steps__btn");
+const progressBar = document.querySelector(".bk-progress__bar");
+const summary = document.querySelector(".bk-summary");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 
 /*
  * Sessions follow the firm's working hours in Lagos, wherever the visitor
@@ -31,19 +34,11 @@ const VISITOR_TZ = (() => {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || BUSINESS_TZ; } catch (e) { return BUSINESS_TZ; }
 })();
 
-// ---------- state (kept across refreshes) ----------
+// ---------- state ----------
+// Each visit starts fresh (so the summary never shows an old choice); the
+// current booking is mirrored to sessionStorage.
 const STORAGE_KEY = "formData";
-
-function loadInitialState() {
-    try {
-        const saved = sessionStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : {};
-    } catch (e) {
-        return {};
-    }
-}
-
-let state = loadInitialState();
+let state = {};
 const formData = () => state;
 function setFormData(newData) {
     state = { ...state, ...newData };
@@ -51,15 +46,64 @@ function setFormData(newData) {
     render();
 }
 
+// ---------- steps, tracker and transitions ----------
+let currentStep = 0;
+
 function showStep(index) {
-    Array.from(page).forEach((section, i) => section.classList.toggle("active", i === index));
-    page[index].scrollIntoView({ block: "start", behavior: "smooth" });
+    const from = page[currentStep];
+    const to = page[index];
+    const direction = index >= currentStep ? 1 : -1;
+    if (from !== to) {
+        const startHeight = stage.offsetHeight;
+        from.classList.remove("active");
+        to.classList.add("active");
+        if (!reduceMotion.matches && stage.animate) {
+            // Panel height glides between steps; the new step slides in from
+            // the direction of travel.
+            const endHeight = stage.offsetHeight;
+            stage.style.overflow = "hidden";
+            const resize = stage.animate([{ height: startHeight + "px" }, { height: endHeight + "px" }], { duration: 360, easing: EASE });
+            resize.onfinish = resize.oncancel = () => { stage.style.overflow = ""; };
+            to.animate([
+                { opacity: 0, transform: `translateX(${28 * direction}px)` },
+                { opacity: 1, transform: "none" },
+            ], { duration: 380, easing: EASE });
+        }
+    }
+    currentStep = index;
+    updateTracker();
+    const title = to.querySelector(".bk-step__title");
+    if (title) title.focus({ preventScroll: true });
+    // Bring the panel into view if the visitor has scrolled past its top.
+    const top = document.querySelector(".bk-panel").getBoundingClientRect().top;
+    if (top < 80 || top > window.innerHeight * 0.6) {
+        window.scrollTo({ top: window.scrollY + top - 100, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    }
 }
+
+function updateTracker(allDone = false) {
+    stepButtons.forEach((btn, i) => {
+        const done = allDone || i < currentStep;
+        btn.classList.toggle("is-done", done);
+        btn.disabled = !done; // only completed steps can be revisited
+        if (!allDone && i === currentStep) btn.setAttribute("aria-current", "step");
+        else btn.removeAttribute("aria-current");
+    });
+    progressBar.style.width = allDone ? "100%" : `${((currentStep + 1) / page.length) * 100}%`;
+}
+
+stepButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const step = Number(btn.dataset.step);
+        if (step < currentStep && !summary.classList.contains("is-confirmed")) showStep(step);
+    });
+});
 
 // ---------- step 1: duration ----------
 document.querySelectorAll(".duration").forEach((btn) => {
     btn.addEventListener("click", () => {
-        setFormData({ dText: btn.textContent.trim(), duration: btn.dataset.duration });
+        document.querySelectorAll(".duration").forEach((b) => b.classList.toggle("is-selected", b === btn));
+        setFormData({ dText: btn.dataset.label, duration: btn.dataset.duration });
         updateDisabledDates();
         showStep(1);
     });
@@ -187,7 +231,7 @@ function showTimeSlots() {
         slotsHost.innerHTML = '<p class="time-slots__empty">No times are left on this day. Please go back and choose another date.</p>';
         return;
     }
-    slots.forEach((slot) => {
+    slots.forEach((slot, index) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.classList.add("btn", "time-slot");
@@ -211,10 +255,16 @@ function showTimeSlots() {
                 timeRange: `${formatTimeRange(slot, duration, BUSINESS_TZ)} ${BUSINESS_TZ_LABEL}`,
                 localTimeRange: sameAsLagos(slot) ? "" : `${otherDayLabel(slot)}${formatTimeRange(slot, duration, VISITOR_TZ)} (your time)`,
             });
+            slotsHost.querySelectorAll(".time-slot").forEach((b) => b.classList.toggle("is-selected", b === btn));
             FormFeedback.clearAlert(form);
             showStep(3);
         });
         slotsHost.appendChild(btn);
+        // Slots fade in one after another.
+        if (!reduceMotion.matches && btn.animate) {
+            btn.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+                { duration: 320, delay: 120 + Math.min(index, 15) * 28, easing: EASE, fill: "backwards" });
+        }
     });
 }
 
@@ -250,7 +300,7 @@ const validation = FormFeedback.bindValidation(form, () => {
     const number = v("number").replace(/\s+/g, "");
     if (!number) errors.push({ field: field("number"), message: "Please enter your WhatsApp number." });
     else if (!PHONE.test(number)) errors.push({ field: field("number"), message: "Use digits only, starting with 0 or + (at least 11 digits)." });
-    if (!v("description")) errors.push({ field: field("description"), message: "Please briefly describe your case so we can prepare." });
+    if (!v("description")) errors.push({ field: field("description"), message: "Please give a brief overview of your matter so we can prepare." });
     if (!form.querySelector('input[name="referral"]:checked')) errors.push({ field: referralGroup, message: "Please tell us how you heard about us." });
     return errors;
 });
@@ -286,6 +336,9 @@ form.addEventListener("submit", async (e) => {
              .concat(meetLink ? [["Video call", "Google Meet (link in your email)"]] : []),
             action: { label: "Book another session", onClick: startOver },
         });
+        summary.classList.add("is-confirmed");
+        page[3].classList.add("is-complete");
+        updateTracker(true);
     };
 
     // Honeypot: real visitors never fill this hidden field, so don't send.
@@ -328,9 +381,12 @@ async function refreshAndChooseTime() {
 }
 
 function startOver() {
-    const keep = { dText: state.dText, duration: state.duration };
     state = {};
-    setFormData(keep);
+    setFormData({});
+    summary.classList.remove("is-confirmed");
+    page[3].classList.remove("is-complete");
+    document.querySelectorAll(".duration, .time-slot").forEach((b) => b.classList.remove("is-selected"));
+    referralNameField.hidden = true;
     form.reset();
     validation.reset();
     selectedDate = null;
@@ -340,6 +396,14 @@ function startOver() {
 }
 
 document.querySelector(".form-btn").addEventListener("click", () => showStep(2));
+
+// "Who referred you?" only appears when Referral is chosen.
+const referralNameField = form.querySelector(".bk-referral-name");
+form.querySelectorAll('input[name="referral"]').forEach((input) => {
+    input.addEventListener("change", () => {
+        referralNameField.hidden = !(input.checked && input.value === "Referral");
+    });
+});
 
 // ---------- formatting ----------
 function calculateEndTime(startTime, duration) {
@@ -368,14 +432,32 @@ function formatDay(date) {
     return date.toLocaleDateString("en-US", { weekday: "long" });
 }
 
+// ---------- live summary ----------
+function setSummary(key, html) {
+    const row = summary.querySelector(`[data-summary="${key}"]`);
+    const dd = row.querySelector("dd");
+    const value = html || "Not selected";
+    row.classList.toggle("is-empty", !html);
+    if (dd.innerHTML === value) return;
+    dd.innerHTML = value;
+    if (html && !reduceMotion.matches && dd.animate) {
+        dd.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: EASE });
+    }
+}
+
+const escapeHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
 function render() {
     const s = formData();
-    durationText.forEach((el) => { el.textContent = s.dText || ""; });
-    const label = String(s.duration || "").includes("60") ? "1 hr" : "30 min";
-    durationIndicator.forEach((el) => { el.textContent = label; });
-    bodyDuration.textContent = label;
-    fullDate.textContent = s.timeRange ? `${s.timeRange}, ${s.dayString} ${s.dateString}` : "";
+    const long = String(s.duration || "").includes("60");
+    bodyDuration.textContent = long ? "60 minutes" : "30 minutes";
+    setSummary("session", s.duration ? (long ? "60 min · In-depth consultation" : "30 min · Focused consultation") : "");
+    setSummary("date", s.dateString ? escapeHtml(`${s.dayString}, ${s.dateString}`) : "");
+    setSummary("time", s.timeRange
+        ? escapeHtml(s.timeRange) + (s.localTimeRange ? `<small>${escapeHtml(s.localTimeRange)}</small>` : "")
+        : "");
 }
 
 render();
+updateTracker();
 initDatePicker();
