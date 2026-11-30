@@ -115,6 +115,7 @@ At the same time, it provides the business with:
 | Preview locally | `npm run preview`, then open http://localhost:5050 (needs Node 18+). Offline: `ARTICLES_FILE=articles.json npm run preview` |
 | Change the nav, footer or shared `<head>` | Edit `frontend/partials/*.html` |
 | Publish a new article | Add it to the database (e.g. `backend/seedArticles.js`), then redeploy on Vercel. Each article becomes a page at `/insights/<slug>` and is added to the sitemap |
+| Share images (Open Graph) | `npm run og` regenerates `frontend/images/og/` for every page and article (needs Playwright: `npm install --no-save playwright && npx playwright install chromium`). Run after publishing an article, then commit the new image |
 | Add an article image | Put it in `frontend/images/insights/`. Optionally add a 960px-wide copy named `name-960.webp` for faster cards |
 | Launch a Solutions practice area | In `frontend/data/solutions.js`, set `status: "available"` and add a `detail` block |
 | Make the Solutions page public | Set `solutionsPageLive: true` in `build/site.config.js` (nav links switch to it and it joins the sitemap) |
