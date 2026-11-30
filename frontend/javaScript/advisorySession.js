@@ -340,7 +340,6 @@ form.addEventListener("submit", async (e) => {
         referral,
         referralName,
     }
-    console.log("Sending to backend", bookingData);
 
     try {
         const res = await fetch(`${API_URL}/api/advisory/book`, {
@@ -352,9 +351,6 @@ form.addEventListener("submit", async (e) => {
         });
 
         const data = await res.json();
-
-        console.log("Backend status:", res.status);
-        console.log("Backend response:", data);
 
         if (res.status === 409 ) {
             bookingStatus.textContent = "Sorry, this time slot was just booked. Please choose another time.";

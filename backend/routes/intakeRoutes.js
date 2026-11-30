@@ -34,7 +34,7 @@ router.post("/submit", async (req, res) => {
         await intakeBooking.save();
     
     try {
-            const airtableRes = await axios.post("https://api.airtable.com/v0/appfiyT04pNU9buss/Intakes", {
+            await axios.post("https://api.airtable.com/v0/appfiyT04pNU9buss/Intakes", {
                 fields: {
                     "Full Name": intakeName,
                     Email: intakeEmail,

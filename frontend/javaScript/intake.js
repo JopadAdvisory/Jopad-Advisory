@@ -1,4 +1,4 @@
-// Make.com form automation
+// Intake form submission
   const API_URL = "https://jopad-backend.onrender.com";
   const form = document.getElementsByClassName("intake__form")[0];
   const formStatus = document.getElementById("status");

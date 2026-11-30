@@ -49,11 +49,6 @@ function nextCard() {
     jumpToCard(currentIndex);
 }
 
-function prevCard() {
-    currentIndex--;
-    jumpToCard(currentIndex);
-}
-
 function createDots() {
     dotsContainer.innerHTML = "";
 
