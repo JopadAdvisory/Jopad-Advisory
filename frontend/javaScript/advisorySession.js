@@ -16,9 +16,20 @@ const dateField = document.getElementById("date-field");
 const calendarHost = document.querySelector(".calender-container");
 const slotsHost = document.getElementById("time-slots");
 
-const START_HOUR = 9;          // first slot
-const END_HOUR = 17;           // sessions end by this hour
-const MIN_NOTICE_MINUTES = 60;  // can't book a slot starting sooner than this
+/*
+ * Sessions follow the firm's working hours in Lagos, wherever the visitor
+ * is: 9:00-17:00 WAT, Monday-Friday. Slots are created in Lagos time and
+ * each one is also labelled in the visitor's own time when that differs.
+ */
+const BUSINESS_TZ = "Africa/Lagos";
+const BUSINESS_TZ_LABEL = "WAT";
+const BUSINESS_UTC_OFFSET_MIN = 60; // WAT is UTC+1 all year (no daylight saving)
+const START_HOUR = 9;               // first slot, Lagos time
+const END_HOUR = 17;                // sessions end by this hour, Lagos time
+const MIN_NOTICE_MINUTES = 60;      // can't book a slot starting sooner than this
+const VISITOR_TZ = (() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || BUSINESS_TZ; } catch (e) { return BUSINESS_TZ; }
+})();
 
 // ---------- state (kept across refreshes) ----------
 const STORAGE_KEY = "formData";
@@ -88,7 +99,7 @@ async function initDatePicker() {
         setCalendarMessage("");
         picker = flatpickr("#date-picker", {
             inline: true,
-            minDate: "today",
+            minDate: lagosToday(),
             maxDate: new Date().fp_incr(365),
             disable: disabledDates(),
             disableMobile: "true",
@@ -123,12 +134,27 @@ function updateDisabledDates() {
 document.querySelector(".date-btn").addEventListener("click", () => showStep(0));
 
 // ---------- step 3: time ----------
+// ---------- Lagos time helpers ----------
+// The exact moment of hh:mm on a Lagos calendar date.
+function lagosInstant(year, month, day, hour, minute) {
+    return new Date(Date.UTC(year, month, day, hour, minute) - BUSINESS_UTC_OFFSET_MIN * 60000);
+}
+
+// Today's date in Lagos, as a calendar date for the date picker.
+function lagosToday() {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+        timeZone: BUSINESS_TZ, year: "numeric", month: "numeric", day: "numeric",
+    }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    return new Date(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+}
+
+// `date` is the calendar day picked in the date picker; it is read as a
+// Lagos date (the same weekday and number everywhere).
 function generateTimeSlots(duration, date) {
     const slots = [];
-    const current = new Date(date);
-    current.setHours(START_HOUR, 0, 0, 0);
-    const end = new Date(date);
-    end.setHours(END_HOUR, 0, 0, 0);
+    const y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
+    const current = lagosInstant(y, m, d, START_HOUR, 0);
+    const end = lagosInstant(y, m, d, END_HOUR, 0);
     while (calculateEndTime(current, duration) <= end) {
         slots.push(new Date(current));
         current.setMinutes(current.getMinutes() + Number(duration));
@@ -154,6 +180,7 @@ function showTimeSlots() {
     const state = formData();
     day.textContent = state.dayString;
     dateField.textContent = state.dateString;
+    renderTimezoneNote();
     const slots = selectedDate ? availableSlots(selectedDate, state.duration) : [];
     slotsHost.innerHTML = "";
     if (!slots.length) {
@@ -163,19 +190,47 @@ function showTimeSlots() {
     slots.forEach((slot) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.textContent = formatTime(slot);
         btn.classList.add("btn", "time-slot");
+        const local = formatTime(slot, VISITOR_TZ);
+        const lagos = formatTime(slot, BUSINESS_TZ);
+        if (sameAsLagos(slot)) {
+            btn.textContent = lagos;
+        } else {
+            // Show the visitor's own time first; add the weekday if it falls
+            // on a different day for them.
+            const otherDay = localDay(slot) !== lagosDay(slot) ? `${localDay(slot)} ` : "";
+            btn.classList.add("time-slot--dual");
+            btn.innerHTML = `<span class="time-slot__local">${otherDay}${local}</span><span class="time-slot__lagos">${lagos} Lagos</span>`;
+            btn.setAttribute("aria-label", `${otherDay}${local} your time, ${lagos} Lagos time`);
+        }
         btn.addEventListener("click", () => {
+            const duration = formData().duration;
             setFormData({
                 time: slot.toISOString(),
-                timeString: formatTime(slot),
-                timeRange: formatTimeRange(slot, formData().duration),
+                timeString: `${lagos} ${BUSINESS_TZ_LABEL}`,
+                timeRange: `${formatTimeRange(slot, duration, BUSINESS_TZ)} ${BUSINESS_TZ_LABEL}`,
+                localTimeRange: sameAsLagos(slot) ? "" : `${otherDayLabel(slot)}${formatTimeRange(slot, duration, VISITOR_TZ)} (your time)`,
             });
             FormFeedback.clearAlert(form);
             showStep(3);
         });
         slotsHost.appendChild(btn);
     });
+}
+
+// Explains which time zone the slots are in.
+function renderTimezoneNote() {
+    let note = document.getElementById("timezone-note");
+    if (!note) {
+        note = document.createElement("p");
+        note.id = "timezone-note";
+        note.className = "timezone-note";
+        slotsHost.insertAdjacentElement("beforebegin", note);
+    }
+    const sample = selectedDate ? generateTimeSlots(30, selectedDate)[0] : new Date();
+    note.textContent = sameAsLagos(sample)
+        ? `All times are Lagos time (${BUSINESS_TZ_LABEL}). Sessions run 9:00 AM – 5:00 PM, Monday to Friday.`
+        : `Times are shown in your time zone (${VISITOR_TZ.replace(/_/g, " ")}) with Lagos time (${BUSINESS_TZ_LABEL}) underneath. Sessions run 9:00 AM – 5:00 PM Lagos time, Monday to Friday.`;
 }
 
 document.querySelector(".time-btn").addEventListener("click", () => showStep(1));
@@ -227,7 +282,8 @@ form.addEventListener("submit", async (e) => {
                 ["Session", s.dText || ""],
                 ["Date", `${s.dayString}, ${s.dateString}`],
                 ["Time", s.timeRange || ""],
-            ].concat(meetLink ? [["Video call", "Google Meet (link in your email)"]] : []),
+            ].concat(s.localTimeRange ? [["Your time", s.localTimeRange]] : [])
+             .concat(meetLink ? [["Video call", "Google Meet (link in your email)"]] : []),
             action: { label: "Book another session", onClick: startOver },
         });
     };
@@ -291,11 +347,19 @@ function calculateEndTime(startTime, duration) {
     end.setMinutes(end.getMinutes() + Number(duration));
     return end;
 }
-function formatTime(date) {
-    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+function formatTime(date, timeZone = BUSINESS_TZ) {
+    return date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", timeZone });
 }
-function formatTimeRange(startTime, duration) {
-    return `${formatTime(startTime)} - ${formatTime(calculateEndTime(startTime, duration))}`;
+function formatTimeRange(startTime, duration, timeZone = BUSINESS_TZ) {
+    return `${formatTime(startTime, timeZone)} - ${formatTime(calculateEndTime(startTime, duration), timeZone)}`;
+}
+const weekday = (date, timeZone) => date.toLocaleDateString("en-US", { weekday: "short", timeZone });
+const localDay = (date) => weekday(date, VISITOR_TZ);
+const lagosDay = (date) => weekday(date, BUSINESS_TZ);
+const otherDayLabel = (date) => (localDay(date) !== lagosDay(date) ? `${localDay(date)} ` : "");
+// True when the visitor's clock reads the same as Lagos at that moment.
+function sameAsLagos(date) {
+    return formatTime(date, VISITOR_TZ) === formatTime(date, BUSINESS_TZ) && localDay(date) === lagosDay(date);
 }
 function formatFullDate(date) {
     return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });

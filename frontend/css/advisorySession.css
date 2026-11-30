@@ -432,3 +432,28 @@ input[type="radio"],
   color: var(--color-secondary);
   text-align: center;
 }
+
+/* Time zone note above the slots, and slots labelled in two time zones
+   (visitor's time on top, Lagos time underneath). */
+.timezone-note {
+  max-width: 40rem;
+  margin: 0 auto 18px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-secondary);
+  text-wrap: pretty;
+}
+#time-slots .time-slot--dual {
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 8px;
+  line-height: 1.25;
+}
+.time-slot__lagos {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.time-slot:hover .time-slot__lagos {
+  color: inherit;
+}

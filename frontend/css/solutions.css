@@ -15,7 +15,8 @@
   --hairline: oklch(0.88 0.008 250);
   --teal-accent: #0f766e;
   --primary-foreground: oklch(0.99 0.002 250);
-  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  /* Headings use the site font (Inter), same as every other page. */
+  --font-display: var(--font-sans);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -98,6 +99,16 @@ button { font: inherit; }
 .solutions-page__service-process-num,
 .solutions-page__placeholder-title {
   font-family: var(--font-display);
+}
+/* Item titles semi-bold (like card titles elsewhere); index numbers stay light. */
+.solutions-page__aside-highlight,
+.solutions-page__directory-title,
+.solutions-page__service-title,
+.solutions-page__timeline-step-title,
+.solutions-page__why-title,
+.solutions-page__faq-q,
+.solutions-page__placeholder-title {
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
