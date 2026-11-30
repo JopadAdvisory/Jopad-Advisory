@@ -13,14 +13,19 @@
  *     </div>
  *   </div>
  *
- * Static carousels start automatically. For slides added later (e.g. after a
- * fetch), call JCarousel.create(rootElement) once the slides are in the DOM,
- * or carousel.refresh() if it already exists.
+ * Carousels start automatically. For slides added later, call
+ * JCarousel.create(rootElement), or carousel.refresh() if it already exists.
  *
- * Behaviour: native swipe/scroll with snap points, prev/next buttons that wrap
- * around, indicator pills, "01 / 05" counter, keyboard arrows, and optional
- * autoplay that pauses on hover, focus, touch, when off-screen or in a
- * background tab, has a pause button, and is off for prefers-reduced-motion.
+ * Behaviour
+ *  - Native swipe/scroll with snap points; prev/next buttons, indicator pills,
+ *    "01 / 05" counter, keyboard arrows.
+ *  - Infinite loop: copies of the first few slides are appended after the
+ *    last one (hidden from screen readers, not focusable). Moving past the
+ *    last slide glides onto those copies, then swaps invisibly to the real
+ *    first slide, so it keeps going forward instead of rewinding.
+ *  - Optional autoplay that pauses on hover, keyboard focus, touch, when
+ *    off-screen or in a background tab; has a pause button and is off for
+ *    prefers-reduced-motion.
  */
 (function () {
   const instances = new WeakMap();
@@ -34,6 +39,7 @@
   };
 
   const pad = (n) => String(n).padStart(2, "0");
+  const smooth = () => (reduceMotion.matches ? "instant" : "smooth");
 
   function button(className, label, icon) {
     const btn = document.createElement("button");
@@ -65,7 +71,6 @@
     // ---- Controls (built once) ----
     const controls = document.createElement("div");
     controls.className = "carousel__controls";
-
     const prevBtn = button("carousel__btn--prev", "Previous", ICONS.prev);
     const nextBtn = button("carousel__btn--next", "Next", ICONS.next);
     const dots = document.createElement("div");
@@ -73,131 +78,151 @@
     const counter = document.createElement("p");
     counter.className = "carousel__count";
     counter.setAttribute("aria-hidden", "true");
-
     const pauseBtn = autoplayDelay ? button("carousel__btn--pause", "Pause automatic scrolling", ICONS.pause) : null;
-
     const nav = document.createElement("div");
     nav.className = "carousel__nav";
     if (pauseBtn) nav.append(pauseBtn);
     nav.append(prevBtn, nextBtn);
-
     controls.append(dots, counter, nav);
     root.append(controls);
-
     root.style.setProperty("--carousel-autoplay", autoplayDelay + "ms");
 
     // ---- State ----
-    let slides = [];
-    let positions = []; // scrollLeft value of every snap stop
-    let current = 0;
+    const realSlides = Array.from(track.children);
+    const count = realSlides.length;
+    let step = 0;             // distance between neighbouring slides (px)
+    let looping = false;      // false when every slide already fits
+    let current = 0;          // real slide index shown in the indicators
     let timer = null;
-    let programmatic = false; // true while a button/autoplay scroll is animating
-    let target = 0;           // where that scroll is heading
+    let programmatic = false; // a button/autoplay scroll is animating
+    let target = 0;           // scrollLeft that scroll is heading to
     let retries = 0;
     let settleTimer = null;
-    let pressed = false;      // finger/mouse currently down on the carousel
-    let userPaused = false; // pause button
-    const holds = new Set(); // temporary pauses: hover, focus, touch, hidden, offscreen
+    let pressed = false;      // finger/mouse down on the carousel
+    let userPaused = false;   // pause button
+    const holds = new Set();  // hover, focus, touch, hidden, offscreen
+
+    realSlides.forEach((slide, i) => {
+      // Slide semantics, but never on links/buttons (an aria-label would
+      // replace the link text) and no role override on <article> etc.
+      if (!slide.matches("a, button")) {
+        if (!slide.matches("article, section, li")) slide.setAttribute("role", "group");
+        slide.setAttribute("aria-roledescription", "slide");
+        slide.setAttribute("aria-label", `${i + 1} of ${count}`);
+      }
+    });
+
+    const posOf = (index) => index * step; // scrollLeft that shows slide `index` first
+
+    function removeClones() {
+      track.querySelectorAll(".carousel__slide--clone").forEach((c) => c.remove());
+    }
+
+    function addClones(n) {
+      for (let i = 0; i < n; i++) {
+        const clone = realSlides[i % count].cloneNode(true);
+        clone.classList.add("carousel__slide--clone");
+        clone.setAttribute("aria-hidden", "true");
+        clone.inert = true;
+        clone.removeAttribute("aria-label");
+        clone.removeAttribute("aria-roledescription");
+        clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        track.append(clone);
+      }
+    }
 
     function measure() {
-      slides = Array.from(track.children);
-      const max = viewport.scrollWidth - viewport.clientWidth;
-      const base = slides.length ? slides[0].offsetLeft : 0;
-      const stops = [];
-      slides.forEach((slide, i) => {
-        const stop = Math.min(Math.max(slide.offsetLeft - base, 0), max);
-        if (!stops.length || stop - stops[stops.length - 1] > 2) stops.push(stop);
-        // Slide semantics, but never on links/buttons (an aria-label would
-        // replace the link text for screen readers) and no role override
-        // on elements that already have one (e.g. <article>).
-        if (!slide.matches("a, button")) {
-          if (!slide.matches("article, section, li")) slide.setAttribute("role", "group");
-          slide.setAttribute("aria-roledescription", "slide");
-          slide.setAttribute("aria-label", `${i + 1} of ${slides.length}`);
-        }
-      });
-      positions = stops.length ? stops : [0];
+      removeClones();
+      step = count > 1 ? realSlides[1].offsetLeft - realSlides[0].offsetLeft : 0;
+      const visibleWidth = viewport.clientWidth - 8; // minus viewport side padding
+      const contentWidth = count ? realSlides[count - 1].offsetLeft + realSlides[count - 1].offsetWidth - realSlides[0].offsetLeft : 0;
+      looping = count > 1 && step > 0 && contentWidth > visibleWidth + 2;
+      if (looping) addClones(Math.min(count, Math.ceil(visibleWidth / step) + 1));
     }
 
     function renderDots() {
       dots.innerHTML = "";
-      positions.forEach((_, i) => {
+      if (!looping) return;
+      realSlides.forEach((_, i) => {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "carousel__dot";
-        dot.setAttribute("aria-label", `Go to position ${i + 1} of ${positions.length}`);
+        dot.setAttribute("aria-label", `Go to slide ${i + 1} of ${count}`);
         dot.innerHTML = '<span class="carousel__dot-pill"><span class="carousel__dot-fill"></span></span>';
         dot.addEventListener("click", () => goTo(i));
         dots.append(dot);
       });
     }
 
-    function nearestIndex() {
-      const x = viewport.scrollLeft;
-      let best = 0;
-      positions.forEach((p, i) => {
-        if (Math.abs(p - x) < Math.abs(positions[best] - x)) best = i;
-      });
-      return best;
-    }
-
-    // Draw indicators/counter/edge state for `current`.
     function render() {
-      const single = positions.length < 2;
-      root.classList.toggle("carousel--static", single);
-      root.classList.toggle("carousel--at-start", current === 0);
-      root.classList.toggle("carousel--at-end", current === positions.length - 1);
+      root.classList.toggle("carousel--static", !looping);
       Array.from(dots.children).forEach((dot, i) => {
         const active = i === current;
         dot.classList.toggle("is-active", active);
         if (active) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
       });
-      counter.innerHTML = `<span class="carousel__count-current">${pad(current + 1)}</span> / ${pad(positions.length)}`;
+      counter.innerHTML = `<span class="carousel__count-current">${pad(current + 1)}</span> / ${pad(count)}`;
     }
 
-    // Take `current` from where the user has scrolled to, then redraw.
-    function sync() {
-      current = nearestIndex();
-      render();
+    // Index (may point at a clone, i.e. >= count) of the slide nearest the left edge.
+    const nearestIndex = () => (step ? Math.round(viewport.scrollLeft / step) : 0);
+
+    function jumpTo(left) {
+      viewport.scrollTo({ left, behavior: "instant" });
     }
 
-    function goTo(index, { instant = false } = {}) {
-      const count = positions.length;
-      current = ((index % count) + count) % count; // wrap around both ways
-      target = positions[current];
+    // Move to slide `index`. `index` may be -1 or `count` (one past either end)
+    // when stepping with the buttons/autoplay; the loop handles the wrap.
+    function goTo(index) {
+      if (!looping) return;
+      let to = index;
+      if (to < 0) {
+        // Before the first slide: swap invisibly onto the copy of slide 1
+        // (same picture), then glide back to the last real slide.
+        jumpTo(posOf(count));
+        to = count - 1;
+      } else if (to > count) {
+        to = to % count;
+      }
+      current = to % count;
+      target = posOf(to);
       retries = 0;
       if (Math.abs(viewport.scrollLeft - target) > 2) {
         programmatic = true;
         clearTimeout(settleTimer);
         settleTimer = setTimeout(settled, 1500); // safety net if no scroll events arrive
       }
-      viewport.scrollTo({
-        left: target,
-        behavior: instant || reduceMotion.matches ? "instant" : "smooth",
-      });
+      viewport.scrollTo({ left: target, behavior: smooth() });
       render();
       restart();
     }
 
     // Called once scrolling has stopped (button, autoplay or swipe).
     function settled() {
-      // A smooth scroll can occasionally be cut short by the browser; if a
-      // button/autoplay move stopped before its target, finish it.
+      if (!looping) return;
+      if (pressed) return; // finger still down: wait for release (see below)
+      // A smooth scroll can occasionally be cut short; finish it.
       if (programmatic && Math.abs(viewport.scrollLeft - target) > 2 && retries < 2) {
         retries += 1;
-        viewport.scrollTo({ left: target, behavior: "smooth" });
+        viewport.scrollTo({ left: target, behavior: smooth() });
         clearTimeout(settleTimer);
         settleTimer = setTimeout(settled, 1500);
         return;
       }
       programmatic = false;
-      sync();
-      // Never rest between cards: if something left the carousel off a snap
-      // point (and the user isn't holding it), glide to the nearest card.
-      if (!pressed && Math.abs(viewport.scrollLeft - positions[current]) > 2 && retries < 2) {
+      let index = nearestIndex();
+      // Resting on a copy past the end: swap to the identical real slide.
+      if (index >= count) {
+        index -= count;
+        jumpTo(posOf(index) + (viewport.scrollLeft - posOf(index + count)));
+      }
+      current = index;
+      render();
+      // Never rest between cards: glide to the nearest one.
+      if (Math.abs(viewport.scrollLeft - posOf(index)) > 2 && retries < 2) {
         retries += 1;
-        viewport.scrollTo({ left: positions[current], behavior: reduceMotion.matches ? "instant" : "smooth" });
+        viewport.scrollTo({ left: posOf(index), behavior: smooth() });
         return;
       }
       retries = 0;
@@ -206,7 +231,7 @@
 
     // ---- Autoplay ----
     function canPlay() {
-      return autoplayDelay && !userPaused && !holds.size && !reduceMotion.matches && positions.length > 1;
+      return autoplayDelay && looping && !userPaused && !holds.size && !reduceMotion.matches;
     }
 
     function restart() {
@@ -214,9 +239,8 @@
       timer = null;
       const playing = canPlay();
       root.classList.toggle("carousel--playing", Boolean(playing));
-      // Restart the indicator fill animation from zero.
       dots.querySelectorAll(".carousel__dot-fill").forEach((fill) => {
-        fill.style.animation = "none";
+        fill.style.animation = "none"; // restart the fill animation from zero
         void fill.offsetWidth;
         fill.style.animation = "";
       });
@@ -239,8 +263,7 @@
       });
       root.addEventListener("mouseenter", () => hold("hover", true));
       root.addEventListener("mouseleave", () => hold("hover", false));
-      // Keyboard focus inside the carousel pauses it; mouse clicks on the
-      // controls do not (otherwise pressing play would not resume).
+      // Keyboard focus pauses; mouse clicks on the controls don't (so play resumes).
       root.addEventListener("focusin", (e) => {
         if (e.target.matches(":focus-visible")) hold("focus", true);
       });
@@ -259,47 +282,57 @@
     // ---- Interaction ----
     prevBtn.addEventListener("click", () => goTo(current - 1));
     nextBtn.addEventListener("click", () => goTo(current + 1));
-
     viewport.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
     });
 
-    // If the user grabs the carousel mid-animation, they take over.
+    // The user grabbing the carousel mid-animation takes over from it.
     ["wheel", "touchstart", "pointerdown"].forEach((type) =>
       viewport.addEventListener(type, () => { programmatic = false; }, { passive: true })
     );
     viewport.addEventListener("touchstart", () => { pressed = true; }, { passive: true });
     viewport.addEventListener("pointerdown", () => { pressed = true; });
     ["touchend", "touchcancel", "pointerup", "pointercancel"].forEach((type) =>
-      window.addEventListener(type, () => { pressed = false; }, { passive: true })
+      window.addEventListener(type, () => {
+        if (!pressed) return;
+        pressed = false;
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settled, 160);
+      }, { passive: true })
     );
 
-    // While the user swipes, keep indicators in step (at most once per frame).
-    // Programmatic scrolls already set the target indicator, so skip those.
-    // "Settled" is detected with a short debounce, which works in every
-    // browser (Safari has no scrollend event).
+    // Keep indicators in step while swiping (once per frame). "Settled" uses a
+    // short debounce, which works in every browser (Safari has no scrollend).
     let ticking = false;
     viewport.addEventListener("scroll", () => {
       if (!programmatic && !ticking) {
         ticking = true;
-        requestAnimationFrame(() => { ticking = false; sync(); });
+        requestAnimationFrame(() => {
+          ticking = false;
+          current = nearestIndex() % count;
+          render();
+        });
       }
       clearTimeout(settleTimer);
       settleTimer = setTimeout(settled, 120);
     }, { passive: true });
 
     let resizeTimer;
+    let lastWidth = 0;
     new ResizeObserver(() => {
+      if (viewport.clientWidth === lastWidth) return;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(refresh, 150);
     }).observe(viewport);
 
     function refresh() {
-      const before = positions.length;
+      lastWidth = viewport.clientWidth;
+      const keep = current;
       measure();
-      if (positions.length !== before || dots.children.length !== positions.length) renderDots();
-      current = Math.min(current, positions.length - 1);
+      renderDots();
+      current = looping ? keep : 0;
+      jumpTo(looping ? posOf(current) : 0);
       render();
       restart();
     }
