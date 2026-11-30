@@ -90,6 +90,12 @@ p {
   text-wrap: balance;
 }
 
+/* The hidden attribute always hides, even on elements that set display
+   (used by the Insights filters and the form confirmation panels). */
+[hidden] {
+  display: none !important;
+}
+
 /* Text for screen readers only */
 .sr-only {
   position: absolute;
@@ -769,7 +775,9 @@ body,
   pointer-events: none;
 }
 
-.solutions-grid__card:hover {
+/* Lift only cards that are links. */
+a.solutions-grid__card:hover,
+.insight__card:hover {
   transform: translateY(-2px);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.09);
   border-color: rgba(15, 20, 23, 0.12);
@@ -805,11 +813,6 @@ body,
   color: #0f1417;
 }
 
-.sol-card__link {
-  font-size: 12.5px;
-  font-weight: 650;
-  color: var(--color-headings);
-}
 .solutions-grid__card-text {
   position: relative;
   z-index: 1;
@@ -983,8 +986,7 @@ body,
   gap: 0.4rem;
 }
 
-.intake__label,
-#status {
+.intake__label {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
@@ -1397,5 +1399,216 @@ DESKTOP
     justify-self: end;
     width: 100%;
     max-width: 34rem;
+  }
+}
+
+/* =========================
+   FORM FEEDBACK (javaScript/form-feedback.js)
+   Inline field errors, alerts, busy button, confirmation panel.
+========================= */
+:root {
+  --color-error: #b42318;
+  --color-error-bg: #fef3f2;
+  --color-info-bg: #f0f7f6;
+}
+
+.intake__required {
+  color: var(--color-error);
+}
+
+[aria-invalid="true"].intake__input,
+[aria-invalid="true"].intake__textarea,
+[aria-invalid="true"].advisory__input {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 12%, transparent);
+}
+
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-error);
+  text-wrap: pretty;
+  animation: form-feedback-in 180ms ease-out;
+}
+
+.field-error svg,
+.form-alert > svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.form-alert {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-error) 25%, transparent);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  animation: form-feedback-in 200ms ease-out;
+}
+
+.form-alert--info {
+  border-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  background: var(--color-info-bg);
+  color: #0d5c56;
+}
+
+.form-alert__title {
+  margin: 0 0 2px;
+  font-weight: 700;
+}
+
+.form-alert__text {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.form-alert__actions {
+  margin-top: 8px;
+}
+
+.form-alert__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.btn[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: form-spin 700ms linear infinite;
+}
+
+/* Confirmation panel shown in place of a submitted form */
+.form-success {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  outline: none;
+  animation: form-feedback-in 260ms ease-out;
+}
+
+.form-success__icon svg {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.form-success__circle {
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: form-draw 500ms ease-out forwards;
+}
+
+.form-success__tick {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: form-draw 300ms 400ms ease-out forwards;
+}
+
+.form-success__title {
+  margin: 4px 0 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  color: var(--color-headings);
+}
+
+.form-success__text {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--color-body);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.form-success__details {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 26rem);
+  margin: 8px 0 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f7f8f8;
+  border: 1px solid rgba(19, 34, 36, 0.08);
+  text-align: left;
+}
+
+.form-success__details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.form-success__details dt {
+  font-size: 0.82rem;
+  color: var(--color-secondary);
+}
+
+.form-success__details dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-headings);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.form-success .form-success__action {
+  margin-top: 8px;
+  width: auto;
+  min-width: 220px;
+  padding-inline: 24px;
+}
+
+@keyframes form-feedback-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes form-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes form-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-success__circle,
+  .form-success__tick {
+    stroke-dashoffset: 0;
   }
 }

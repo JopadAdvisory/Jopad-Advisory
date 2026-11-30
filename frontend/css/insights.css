@@ -64,11 +64,45 @@ body {
     width: 20px;
     height: 20px;
 }
+/* Insight card: equal heights in a row, image on top, the Read More /
+   Download PDF row pinned to the bottom so buttons line up across cards. */
 .insight__card {
     padding: 0;
     min-height: 100%;
     display: flex;
     flex-direction: column;
+}
+.insight__body,
+.insight__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+.insight__actions {
+    margin-top: auto;
+}
+/* The title link covers the whole card, so the card is clickable without
+   nesting links; the buttons sit above it. */
+.insight__link {
+    color: inherit;
+}
+.insight__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+.insight__link:focus-visible {
+    outline: none;
+}
+.insight__card:has(.insight__link:focus-visible) {
+    outline: 3px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+    outline-offset: 3px;
+}
+.insight__actions {
+    position: relative;
+    z-index: 2;
 }
 .insight__actions {
     display: flex;
@@ -79,12 +113,12 @@ body {
     display: grid;
     gap: 20px;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    align-items: start;
+    align-items: stretch;
 }
 .insight__img {
     width: 100%;
     flex-shrink: 0;
-    height: 100%;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
 }
 .insight__content {
@@ -139,45 +173,4 @@ body {
     .insights__grid {
         grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     }
-}
-
-/* Loading placeholders shown until the articles arrive. They take roughly the
-   space of real cards so the footer stays put (no layout shift). */
-.insight-skeleton {
-    overflow: hidden;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(15, 20, 23, 0.08);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
-}
-.insight-skeleton__img,
-.insight-skeleton__line {
-    background: linear-gradient(90deg, rgba(15, 20, 23, 0.06) 25%, rgba(15, 20, 23, 0.11) 50%, rgba(15, 20, 23, 0.06) 75%) 0 0 / 200% 100%;
-    animation: insight-loading 1.4s ease-in-out infinite;
-}
-.insight-skeleton__img {
-    aspect-ratio: 16 / 9;
-}
-.insight-skeleton__body {
-    display: grid;
-    gap: 14px;
-    padding: 20px 20px 28px;
-}
-.insight-skeleton__line {
-    height: 12px;
-    border-radius: 6px;
-}
-.insight-skeleton__line--short {
-    width: 55%;
-}
-.insight-skeleton__line--title {
-    height: 22px;
-    width: 85%;
-}
-@keyframes insight-loading {
-    from { background-position: 100% 0; }
-    to { background-position: -100% 0; }
-}
-.insights__grid--error {
-    min-height: 100vh;
 }

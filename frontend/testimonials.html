@@ -9,7 +9,7 @@
   >
 
   <!-- SEO -->
-  <title>Testimonials | JOPAD</title>
+  <title>Client Testimonials | JOPAD Advisory</title>
 
   <meta
     name="description"
@@ -28,347 +28,126 @@
   >
 
   <!-- Fonts -->
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-
+  <!-- Shared head: icons, font, base CSS, analytics (frontend/partials/head.html) -->
+  <!-- @include head -->
 
   <!-- CSS -->
-  <link rel="stylesheet" href="./css/normalize.css">
-  <link rel="stylesheet" href="./css/styles.css">
-  <link rel="stylesheet" href="./css/carousel.css">
-  <link rel="stylesheet" href="./css/testimonials.css">
+  <link rel="stylesheet" href="/css/carousel.css">
+  <link rel="stylesheet" href="/css/testimonials.css">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-
-  <meta
-    property="og:site_name"
-    content="JOPAD"
-  >
-
-  <meta
-    property="og:title"
-    content="Testimonials | JOPAD"
-  >
-
-  <meta
-    property="og:description"
-    content="Read testimonials and experiences from clients who have worked with Jogos Partners & Advisory (LP)."
-  >
-
-  <meta
-    property="og:url"
-    content="https://jopadconsulting.com/testimonials.html"
-  >
-
-  <meta
-    property="og:image"
-    content="https://jopadconsulting.com/images/preview.jpg"
-  >
-
-  <!-- Twitter / X -->
-  <meta
-    name="twitter:card"
-    content="summary_large_image"
-  >
-
-  <meta
-    name="twitter:title"
-    content="Testimonials | JOPAD"
-  >
-
-  <meta
-    name="twitter:description"
-    content="Read testimonials and experiences from clients who have worked with Jogos Partners & Advisory (LP)."
-  >
-
-  <meta
-    name="twitter:image"
-    content="https://jopadconsulting.com/images/preview.jpg"
-  >
-
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HJZDCRGVHZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-HJZDCRGVHZ');
-</script>
+  <!-- @include social type="website" title="Client Testimonials | JOPAD Advisory" description="Read testimonials and experiences from clients who have worked with Jogos Partners & Advisory (LP)." path="/testimonials.html" image="/images/og/testimonials.jpg" alt="Client experiences with JOPAD Advisory" -->
 
 </head>
 <body>
     <!-- HERO -->
-    <header class="site-hero" id="top">
+    <header class="site-hero tp-hero-wrap" id="top">
       <div class="container">
-        <div class="topbar">
-          <div class="sub__topbar">
-            <a class="brand" href="/" aria-label="JOPAD Home">
-              <img
-                class="brand__name"
-                src="images/jopad-advisory-logo-320.webp"
-                width="320"
-                height="129"
-                alt="JOPAD"
-              />
-            </a>
-
-            <input class="nav-toggle" type="checkbox" id="nav-toggle" />
-            <label
-              class="nav-toggle-label"
-              for="nav-toggle"
-            >
-              <span class="sr-only">Open menu</span>
-              <span class="nav-toggle-icon" aria-hidden="true"></span>
-            </label>
-
-            <nav class="nav" aria-label="Primary navigation">
-              <section class="nav__panel" aria-label="Menu panel">
-                <div class="nav__panel-head">
-                  <span class="nav__panel-title">Menu</span>
-                  <label
-                    class="nav__panel-close"
-                    for="nav-toggle"
-                  ><span class="sr-only">Close menu</span><span aria-hidden="true">✕</span></label>
-                </div>
-
-                <a class="nav__link" href="/">Home</a>
-                <a class="nav__link" aria-disabled="true">Solutions</a>
-                <a class="nav__link" href="/insights.html">Insights</a>
-                <a class="nav__link" href="#testimonials">Testimonials</a>
-                <a class="nav__link" href="/#about">About</a>
-                <a class="nav__link nav__link--button btn--ghost" href="/advisorySession.html">
-                  Start an Advisory Conversation
-                </a>
-
-                <div class="nav__panel-foot">
-                  <p class="nav__meta">
-                    Virtual-first • Abuja, Nigeria • Typical response within 48
-                    hours
-                  </p>
-                </div>
-              </section>
-
-              <label
-                class="nav__backdrop"
-                for="nav-toggle"
-                aria-hidden="true"
-              ></label>
-            </nav>
-          </div>
-        </div>
-        
-        <div class="hero-container">
-          <section class="hero" aria-label="Hero content" id="testimonials">
-            <h5 class="hero__title--light">Client Experiences</h5>
-            <span class="hero__accent" aria-hidden="true"></span>
-            <h1 class="hero__title">
-              Trusted by Businesses, Regulators & Industry Leaders<br />
-            </h1>
-
-            <p class="hero__subtitle">
-              Organizations across technology, gaming, real estate, communications, and regulated industries rely on JOPAD Advisory for practical legal, compliance, governance, licensing, and strategic advisory solutions designed to support sustainable growth and regulatory confidence.
+        <!-- @include nav active="testimonials" -->
+        <div class="tp-hero">
+          <div class="tp-hero__main">
+            <p class="tp-eyebrow"><span class="tp-eyebrow__rule" aria-hidden="true"></span>Client experiences</p>
+            <h1 class="tp-hero__title">Trusted by businesses, regulators &amp; industry leaders</h1>
+            <p class="tp-hero__lead">
+              Organisations across technology, gaming, real estate, communications and regulated industries rely on JOPAD Advisory for practical legal, compliance, governance, licensing and strategic advisory, designed to support sustainable growth and regulatory confidence.
             </p>
-          </section>
+          </div>
+          <aside class="tp-hero__aside" aria-label="Sectors represented">
+            <p class="tp-label">Sectors represented</p>
+            <ul class="tp-sectors">
+              <li>Gaming regulation</li>
+              <li>iGaming technology</li>
+              <li>Communications technology</li>
+              <li>Real estate</li>
+              <li>Interactive services</li>
+            </ul>
+          </aside>
         </div>
       </div>
     </header>
 
-    <main class=" insights-body">
-        <section class="testimonials" aria-label="client experiences">
+    <main class="tp">
+        <!-- Featured testimonial -->
+        <section class="tp-featured" aria-label="Featured client testimonial">
             <div class="container">
+                <figure class="tp-featured__figure">
+                    <blockquote class="tp-featured__quote"><p>“Their professionalism in licensing advisory and governance frameworks has supported our mandate to administer a transparent, well-regulated sector. JOPAD is a credible partner for public-sector institutions.”</p></blockquote>
+                    <figcaption class="tp-featured__author">
+                        <span class="tp-featured__rule" aria-hidden="true"></span>
+                        <span>
+                            <strong>Director General</strong>, Kogi State Lottery and Gaming Board
+                            <span class="tp-featured__sector">Government · Regulatory Authority</span>
+                        </span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- More testimonials -->
+        <section class="tp-more" aria-labelledby="tp-more-title">
+            <div class="container">
+                <div class="tp-section-head">
+                    <p class="tp-eyebrow"><span class="tp-eyebrow__rule" aria-hidden="true"></span>Client perspectives</p>
+                    <h2 class="tp-section-head__title" id="tp-more-title">In their words</h2>
+                </div>
                 <div
-                    class="carousel carousel--centered testimonials-carousel"
+                    class="carousel testimonials-carousel"
                     data-carousel
                     data-carousel-label="Client testimonials"
-                    data-carousel-autoplay="6000"
+                    data-carousel-autoplay="7000"
                 >
                 <div class="carousel__viewport">
                 <div class="carousel__track">
                     <article class="testimonials-card carousel__slide">
-                        <div class="testimonial-card-body">
-                            <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
-
-                            <p class="feedback">
-                                “Cross-border regulatory complexity requires advisors who understand both jurisdictional nuance and commercial reality. JOPAD has consistently delivered governance and compliance support that meets our standards of excellence.”
-                            </p>
-                            <div class="stars">
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            </div>
-                        </div>
-                        <footer class="tfooter">
-                            <div class="footer-info">
-                                <div>
-                                    <p class="position">Regional Counsel</p>
-                                    <p class="office">Regulatory Affairs</p>
+                        <figure class="testimonials-card__figure">
+                            <blockquote class="testimonials-card__quote"><p>“Cross-border regulatory complexity requires advisors who understand both jurisdictional nuance and commercial reality. JOPAD has consistently delivered governance and compliance support that meets our standards of excellence.”</p></blockquote>
+                            <figcaption class="testimonials-card__author">
+                                <div class="testimonials-card__person">
+                                    <p class="testimonials-card__name">Regional Counsel</p>
+                                    <p class="testimonials-card__org">SOFTSWISS</p>
+                                    <p class="testimonials-card__sector">iGaming Technology · Software</p>
                                 </div>
-                                <div>
-                                    <p class="company">SOFTSWISS</p>
-                                    <p class="experties">iGaming Technology · Software</p>
-                                </div>
-                            </div>
-                            <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/softswiss-300.webp" width="300" height="86" alt="company-logo">
-                            </div>
-                        </footer>
+                                <img class="testimonials-card__logo" src="/images/testimonial/softswiss-300.webp" width="300" height="86" alt="SOFTSWISS" loading="lazy" />
+                            </figcaption>
+                        </figure>
                     </article>
-
                     <article class="testimonials-card carousel__slide">
-                        <div class="testimonial-card-body">
-                            <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
-
-                            <p class="feedback">
-                                “Their professionalism in licensing advisory and governance frameworks has supported our mandate to administer a transparent, well-regulated sector. JOPAD is a credible partner for public-sector institutions.”
-                            </p>
-                            <div class="stars">
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            </div>
-                        </div>
-                        <footer class="tfooter">
-                            <div class="footer-info">
-                                <div>
-                                    <p class="position">Director General</p>
-                                    <p class="office">Office of the Director General</p>
+                        <figure class="testimonials-card__figure">
+                            <blockquote class="testimonials-card__quote"><p>“From corporate governance to compliance support, JOPAD has been a steady strategic partner. Their advisory has directly contributed to the discipline and confidence with which we pursue growth.”</p></blockquote>
+                            <figcaption class="testimonials-card__author">
+                                <div class="testimonials-card__person">
+                                    <p class="testimonials-card__name">Chief Executive Officer</p>
+                                    <p class="testimonials-card__org">WhispaKonnect</p>
+                                    <p class="testimonials-card__sector">Communication Technology</p>
                                 </div>
-                                <div>
-                                    <p class="company">Kogi State Lottery and Gaming Board</p>
-                                    <p class="experties">Government · Regulatory Authority</p>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="logo-card1">
-                                    <div>
-                                        <p class="position caps">Kogi State</p>
-                                        <p class="office">Lottery and Gaming <br /> Board</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </footer>
+                                <img class="testimonials-card__logo" src="/images/testimonial/Whisper.png" width="152" height="51" alt="WhispaKonnect" loading="lazy" />
+                            </figcaption>
+                        </figure>
                     </article>
-
                     <article class="testimonials-card carousel__slide">
-                        <div class="testimonial-card-body">
-                            <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
-
-                            <p class="feedback">
-                                “From corporate governance to compliance support, JOPAD has been a steady strategic partner. Their advisory has directly contributed to the discipline and confidence with which we pursue growth.”
-                            </p>
-                            <div class="stars">
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            </div>
-                        </div>
-                        <footer class="tfooter">
-                            <div class="footer-info">
-                                <div>
-                                    <p class="position">Chief Executive Officer</p>
-                                    <p class="office">Executive Office</p>
+                        <figure class="testimonials-card__figure">
+                            <blockquote class="testimonials-card__quote"><p>“JOPAD provided the structural clarity we needed to scale responsibly. Their advisory shaped our corporate structuring, sharpened our regulatory posture, and gave our leadership the confidence to execute complex projects on time.”</p></blockquote>
+                            <figcaption class="testimonials-card__author">
+                                <div class="testimonials-card__person">
+                                    <p class="testimonials-card__name">Managing Director</p>
+                                    <p class="testimonials-card__org">Square Meter Spaces</p>
+                                    <p class="testimonials-card__sector">Real Estate · Property Solutions</p>
                                 </div>
-                                <div>
-                                    <p class="company">WhispaKonnect</p>
-                                    <p class="experties">Communication Technology</p>
-                                </div>
-                            </div>
-                            <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/Whisper.png" width="152" height="51" alt="company-logo">
-                            </div>
-                        </footer>
+                                <img class="testimonials-card__logo" src="/images/testimonial/square.webp" width="360" height="114" alt="Square Meter Spaces" loading="lazy" />
+                            </figcaption>
+                        </figure>
                     </article>
-
                     <article class="testimonials-card carousel__slide">
-                        <div class="testimonial-card-body">
-                            <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
-
-                            <p class="feedback">
-                                “JOPAD provided the structural clarity we needed to scale responsibly. Their advisory shaped our corporate structuring, sharpened our regulatory posture, and gave our leadership the confidence to execute complex projects on time.”
-                            </p>
-                            <div class="stars">
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            </div>
-                        </div>
-                        <footer class="tfooter">
-                            <div class="footer-info">
-                                <div>
-                                    <p class="position">Managing Director</p>
-                                    <p class="office">Office of the Managing Director</p>
+                        <figure class="testimonials-card__figure">
+                            <blockquote class="testimonials-card__quote"><p>“Operating in a tightly regulated environment demands precision. JOPAD&#x27;s compliance and licensing guidance, combined with disciplined risk management, has been instrumental in keeping our operations defensible and strategically positioned.”</p></blockquote>
+                            <figcaption class="testimonials-card__author">
+                                <div class="testimonials-card__person">
+                                    <p class="testimonials-card__name">Head of Legal &amp; Compliance</p>
+                                    <p class="testimonials-card__org">N1 Interactive West Africa Limited</p>
+                                    <p class="testimonials-card__sector">Technology · Interactive Services</p>
                                 </div>
-                                <div>
-                                    <p class="company">Square Meter Spaces</p>
-                                    <p class="experties">Real Estate · Property Solutions</p>
-                                </div>
-                            </div>
-                            <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/square.webp" width="360" height="114" alt="company-logo">
-                            </div>
-                        </footer>
-                    </article>
-
-
-                    <article class="testimonials-card carousel__slide">
-                        <div class="testimonial-card-body">
-                            <svg class="quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
-
-                            <p class="feedback">
-                                “Operating in a tightly regulated environment demands precision. JOPAD's compliance and licensing guidance, combined with disciplined risk management, has been instrumental in keeping our operations defensible and strategically positioned.”
-                            </p>
-                            <div class="stars">
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-
-                                 <svg class="star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            </div>
-                        </div>
-                        <footer class="tfooter"> 
-                            <div class="footer-info">
-                                <div>
-                                    <p class="position">Head of Legal & Compliance</p>
-                                    <p class="office">Legal & Compliance</p>
-                                </div>
-                                <div>
-                                    <p class="company">N1 Interactive West Africa Limited</p>
-                                    <p class="experties">Technology · Interactive Services</p>
-                                </div>
-                            </div>
-                            <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/n1.svg" width="500" height="271" alt="company-logo">
-                            </div>
-                        </footer>
+                                <img class="testimonials-card__logo" src="/images/testimonial/n1.svg" width="500" height="271" alt="N1 Interactive West Africa Limited" loading="lazy" />
+                            </figcaption>
+                        </figure>
                     </article>
                 </div>
                 </div>
@@ -376,151 +155,48 @@
             </div>
         </section>
 
-        <section>
+        <!-- Organisations -->
+        <section class="tp-clients" aria-labelledby="tp-clients-title">
             <div class="container">
-                <p class="sub">
+                <div class="tp-section-head">
+                    <p class="tp-eyebrow"><span class="tp-eyebrow__rule" aria-hidden="true"></span>Trusted organisations</p>
+                    <h2 class="tp-section-head__title" id="tp-clients-title">Organisations we have advised</h2>
+                    <p class="tp-section-head__lead">Legal, regulatory, governance, compliance and strategic advisory across multiple industries.</p>
+                </div>
+                <ul class="tp-logos">
+                    <li class="tp-logos__item"><img class="tp-logos__img" src="/images/testimonial/n1.svg" width="500" height="271" alt="N1 Interactive West Africa Limited" loading="lazy" /></li>
+                    <li class="tp-logos__item"><img class="tp-logos__img" src="/images/testimonial/softswiss-300.webp" width="300" height="86" alt="SOFTSWISS" loading="lazy" /></li>
+                    <li class="tp-logos__item"><img class="tp-logos__img" src="/images/testimonial/square.webp" width="360" height="114" alt="Square Meter Spaces" loading="lazy" /></li>
+                    <li class="tp-logos__item"><img class="tp-logos__img" src="/images/testimonial/Whisper.png" width="152" height="51" alt="WhispaKonnect" loading="lazy" /></li>
+                    <li class="tp-logos__item"><span class="tp-logos__img tp-wordmark" aria-label="Kogi State Lottery and Gaming Board"><span>Kogi State</span><small>Lottery &amp; Gaming Board</small></span></li>
+                </ul>
+                <p class="tp-disclaimer">
                     Client experiences are presented for illustrative purposes and reflect the nature of engagements delivered by JOPAD Consulting. Company names and logos are displayed to showcase organizations served and remain the property of their respective owners.
                 </p>
-
-                <h2 class="head">Trusted Organizations</h2>
-
-                <p class="sub">
-                    We are proud to support organizations across multiple industries with legal, regulatory, governance, compliance, and strategic advisory services.
-                </p>
-
-                <div class="logo-con">
-                    <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/n1.svg" width="500" height="271" alt="n1 logo">
-                    </div>
-
-                    <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/softswiss-300.webp" width="300" height="86" alt="softswiss logo">
-                    </div>
-
-                    <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/square.webp" width="360" height="114" alt="square meters space limited logo">
-                    </div>
-
-                    <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/Whisper.png" width="152" height="51" alt="whisperkonnect logo">
-                    </div>
-
-                    <div class="logo-card">
-                        <div class="company-logo">
-                            <p class="position caps">Kogi State</p>
-                            <p class="office">Lottery and Gaming <br /> Board</p>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </section>
 
-        <section>
-            <div class="container action">
-                <div>
-                    <h1 class="hero__title">
-                        Ready to Navigate Your Next Business Challenge?
-                    </h1>
-
-                    <p class="hero__subtitle">
+        <!-- Call to action -->
+        <section class="tp-cta" aria-labelledby="tp-cta-title">
+            <div class="container tp-cta__inner">
+                <div class="tp-cta__text">
+                    <p class="tp-eyebrow tp-eyebrow--light"><span class="tp-eyebrow__rule" aria-hidden="true"></span>Begin a conversation</p>
+                    <h2 class="tp-cta__title" id="tp-cta-title">Ready to navigate your next business challenge?</h2>
+                    <p class="tp-cta__lead">
                         Whether you’re establishing a new venture, expanding into regulated markets, strengthening governance structures, or addressing compliance requirements, our advisory team is ready to help.
                     </p>
-
-                    <div class="testimonials-btn">
-                         <a class="test-btn btn btn--primary" href="/advisorySession.html">
-                            Start an Advisory Conversation
-                        </a>
-                    </div>
+                </div>
+                <div class="tp-cta__actions">
+                    <a class="tp-cta__btn" href="/advisorySession.html">Schedule an advisory session <span aria-hidden="true">→</span></a>
+                    <a class="tp-cta__link" href="/#contact">Or send an inquiry</a>
                 </div>
             </div>
         </section>
     </main>
 
-
     <!-- FOOTER -->
-    <footer class="footer" id="footer" aria-label="Site footer">
-        <div class="container">
-            <section class="footer__grid" aria-label="Footer columns">
-            <!-- COLUMN 1: BRAND -->
-            <section
-                class="footer__col footer__col--brand"
-                aria-label="Brand overview"
-            >
-                <a class="footer__logo-link" href="/" aria-label="JOPAD Home">
-                <img
-                    class="footer__logo"
-                    src="images/jopad-advisory-logo-320.webp"
-                width="320"
-                height="129"
-                    alt="JOPAD"
-                />
-                </a>
-                <p class="footer__brand">Jogos Partners &amp; Advisory (LP)</p>
-            </section>
-            
-
-            <!-- COLUMN 2: NAVIGATION -->
-            <nav
-                class="footer__col footer__col--nav"
-                aria-label="Footer navigation"
-            >
-                <div class="footer__header">
-                <p class="footer__heading">Navigate</p>
-                <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>  
-                </div>
-                <div class="footer__link-container">
-                <a class="footer__link" href="/">Home</a>
-                <a class="footer__link" aria-disabled="true">Solutions</a>
-                <a class="footer__link" href="/insights.html">Insights</a>
-                <a class="footer__link" href="#testimonials">Testimonials</a>
-                <a class="footer__link" href="/#about">About</a>
-                <a class="footer__link" href="/advisorySession.html">Start a Conversation</a>
-                </div>
-            </nav>
-
-            <!-- COLUMN 3: CONTACT + SOCIAL --> 
-            <section
-                class="footer__col footer__col--contact"
-                aria-label="Contact and social media"
-            >
-                <div class="footer__header">
-                <p class="footer__heading">Connect</p>
-                <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M297.4 470.6C309.9 483.1 330.2 483.1 342.7 470.6L534.7 278.6C547.2 266.1 547.2 245.8 534.7 233.3C522.2 220.8 501.9 220.8 489.4 233.3L320 402.7L150.6 233.4C138.1 220.9 117.8 220.9 105.3 233.4C92.8 245.9 92.8 266.2 105.3 278.7L297.3 470.7z"/></svg>
-                </div>
-                <div class="footer__link-container">
-                <a id="footer-email" class="footer__link" href="">Email</a>
-                
-                <p class="footer__text">09088396002</p>
-                <p class="footer__text">
-                    Business hours: 24/7/365
-                </p>
-
-                <div class="footer__social" aria-label="Social media links">
-                    <a class="footer__social-link" rel="noopener noreferrer" href="https://linkedin.com/in/jopadadvisory" aria-label="LinkedIn">LinkedIn</a>
-                    <a class="footer__social-link" rel="noopener noreferrer" href="https://twitter.com/JopadAdvisory" aria-label="X">X</a>
-                </div>
-                </div>
-            </section>
-            </section>
-
-            <section class="footer__bottom" aria-label="Footer fine print">
-            <span class="footer__fine">
-                Initial responses are informational only and do not constitute
-                legal advice or create a lawyer–client relationship.
-            </span>
-            
-
-            <div class="footer__meta">
-                <span class="footer__copy">
-                © <span id="year"></span> Jogos Partners &amp; Advisory (LP).
-                All rights reserved.
-                </span>
-            </div>
-            </section>
-        </div>
-    </footer>
-    <script src="./javaScript/general.js"></script>
-    <script src="./javaScript/carousel.js"></script>
+    <!-- @include footer -->
+    <script src="/javaScript/general.js"></script>
+    <script src="/javaScript/carousel.js"></script>
 </body>
 </html>

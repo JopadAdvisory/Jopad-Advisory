@@ -1,0 +1,7 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/insights/:slug", "destination": "/insights/:slug.html" }
+  ]
+}
