@@ -1,406 +1,317 @@
+/*
+ * Advisory session booking (advisorySession.html).
+ * Four steps: duration -> date -> time -> details. Progress is kept in
+ * sessionStorage so a refresh doesn't lose it. Uses form-feedback.js.
+ */
 const API_URL = "https://jopad-backend.onrender.com";
-const durationButton = document.querySelectorAll(".duration");
-const dateButtons = document.querySelectorAll(".date-btn");
-const timeButtons = document.querySelectorAll(".time-btn");
+const page = document.getElementsByClassName("section");
+const form = document.querySelector(".advisory__form");
+const submitButton = form.querySelector("button[type='submit']");
 const durationText = document.querySelectorAll(".duration-text");
 const durationIndicator = document.querySelectorAll(".duration-indicator");
 const day = document.getElementById("day");
 const fullDate = document.getElementById("full-date");
 const bodyDuration = document.getElementById("body-duration");
 const dateField = document.getElementById("date-field");
-const page = document.getElementsByClassName("section");
-const errorStatus = document.querySelectorAll(".error-status");
-const formBtn = document.querySelectorAll(".form-btn");
-const form = document.getElementsByClassName("advisory__form")[0];
-const bookingStatus = document.getElementsByClassName("booking-status")[0];
+const calendarHost = document.querySelector(".calender-container");
+const slotsHost = document.getElementById("time-slots");
 
+const START_HOUR = 9;          // first slot
+const END_HOUR = 17;           // sessions end by this hour
+const MIN_NOTICE_MINUTES = 60;  // can't book a slot starting sooner than this
+
+// ---------- state (kept across refreshes) ----------
 const STORAGE_KEY = "formData";
 
 function loadInitialState() {
-    const saved = sessionStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : {}
+    try {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : {};
+    } catch (e) {
+        return {};
+    }
 }
 
-function createState(initialObject) {
-    let state = initialObject;
-    
-    function setState(newData) {
-        state = {...state, ...newData};
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        render();
-    }
-    
-    function getState() {
-        return state;
-    }
-
-    return [getState, setState];
+let state = loadInitialState();
+const formData = () => state;
+function setFormData(newData) {
+    state = { ...state, ...newData };
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+    render();
 }
 
-const [formData, setFormData] = createState(loadInitialState());
+function showStep(index) {
+    Array.from(page).forEach((section, i) => section.classList.toggle("active", i === index));
+    page[index].scrollIntoView({ block: "start", behavior: "smooth" });
+}
 
-// Welcome page
-durationButton.forEach((btn) => {
+// ---------- step 1: duration ----------
+document.querySelectorAll(".duration").forEach((btn) => {
     btn.addEventListener("click", () => {
-        setFormData({
-            dText: btn.textContent.trim(),
-            duration: btn.dataset.duration,
-        });
-
-        page[0].classList.remove("active");
-        page[1].classList.add("active");
-    })
+        setFormData({ dText: btn.textContent.trim(), duration: btn.dataset.duration });
+        updateDisabledDates();
+        showStep(1);
+    });
 });
 
+// ---------- step 2: date ----------
+let bookings = [];
+let picker = null;
+let selectedDate = null;
 
-// Date selection page
+function setCalendarMessage(html) {
+    let el = calendarHost.querySelector(".calendar-status");
+    if (!html) { if (el) el.remove(); return; }
+    if (!el) {
+        el = document.createElement("div");
+        el.className = "calendar-status";
+        el.setAttribute("role", "status");
+        calendarHost.append(el);
+    }
+    el.innerHTML = html;
+}
+
+async function loadBookings() {
+    const res = await fetch(`${API_URL}/api/advisory/booked`, { signal: AbortSignal.timeout ? AbortSignal.timeout(75000) : undefined });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    bookings = await res.json();
+}
+
 async function initDatePicker() {
+    setCalendarMessage('<span class="btn__spinner" aria-hidden="true"></span><span>Loading available dates…</span>');
+    const slowHint = setTimeout(() => {
+        setCalendarMessage('<span class="btn__spinner" aria-hidden="true"></span><span>Loading available dates… our server is waking up, this can take up to a minute.</span>');
+    }, 6000);
     try {
-        const res = await fetch(`${API_URL}/api/advisory/booked`);
-
-        if (!res.ok) {
-            console.log("failed to fetch bookings");
-            return;
-        }
-        
-        const bookings = await res.json();
-        
-        const duration = formData().duration || 30;
-        const fullyBookedDates = getFullyBookedDates(bookings, duration);
-
-        flatpickr("#date-picker", {
+        await loadBookings();
+        clearTimeout(slowHint);
+        setCalendarMessage("");
+        picker = flatpickr("#date-picker", {
             inline: true,
             minDate: "today",
             maxDate: new Date().fp_incr(365),
-            disable: [
-                function(date) {
-                    return date.getDay() === 0 || date.getDay() === 6;
-                },
-                ...fullyBookedDates
-            ],
+            disable: disabledDates(),
             disableMobile: "true",
-
-            onChange: function(selectedDates) {
-                const selectedDate = selectedDates[0];
-                setFormData({
-                    dayString: formatDay(selectedDate),
-                    dateString: formatFullDate(selectedDate)
-                });
-                
-                const updatedState = formData();
-
-                page[1].classList.remove("active");
-                page[2].classList.add("active");
-
-                day.textContent = updatedState.dayString;
-                dateField.textContent = updatedState.dateString;
-            
-                const allSlots = generateTimeSlots(updatedState.duration, selectedDate);
-
-                const availableSlots = filterAvailableSlots(allSlots, bookings, selectedDate, updatedState.duration);
-
-                renderTimeSlots(availableSlots);
-            }
+            onChange(selectedDates) {
+                if (!selectedDates[0]) return;
+                selectedDate = selectedDates[0];
+                setFormData({ dayString: formatDay(selectedDate), dateString: formatFullDate(selectedDate) });
+                showTimeSlots();
+                showStep(2);
+            },
         });
     } catch (err) {
-        console.log("Error loading bookings:", err);
+        clearTimeout(slowHint);
+        console.error("Error loading bookings:", err);
+        setCalendarMessage('<p>We couldn\'t load the available dates.</p><button type="button" class="btn btn--ghost calendar-retry">Try again</button>');
+        calendarHost.querySelector(".calendar-retry").addEventListener("click", initDatePicker);
     }
 }
 
-dateButtons[0].addEventListener("click", () => {
-    page[0].classList.add("active");
-    page[1].classList.remove("active");
-});
-
-function getFullyBookedDates(bookings, duration) {
-    const grouped = {};
-
-    bookings.forEach(booking => {
-        if (!booking.startTime) return;
-        const dateObj = new Date(booking.startTime);
-        if (isNaN(dateObj)) return;
-
-        const date = dateObj.toISOString().split("T")[0];
-
-        if (!grouped[date]) grouped[date] = []
-        grouped[date].push(booking);
-    });
-
-    return Object.keys(grouped).filter(date => {
-        const totalSlots = generateTimeSlots(duration, new Date(date)).length;
-        return grouped[date].length >= totalSlots;
-    });
+function disabledDates() {
+    const duration = formData().duration || 30;
+    return [
+        (date) => date.getDay() === 0 || date.getDay() === 6,
+        (date) => availableSlots(date, duration).length === 0, // fully booked or past
+    ];
 }
 
-function formatFullDate(date) {
-    return date.toLocaleDateString("en-US", 
-        {
-            month: "long",
-            day: "numeric",
-            year: "numeric"
-        })
-    }
-    
-function formatDay(date) {
-    return date.toLocaleDateString("en-US", 
-        {
-        weekday: "long",
-    });
+function updateDisabledDates() {
+    if (picker) picker.set("disable", disabledDates());
 }
 
-initDatePicker();
+document.querySelector(".date-btn").addEventListener("click", () => showStep(0));
 
-function generateTimeSlots(duration, selectedDate) {
+// ---------- step 3: time ----------
+function generateTimeSlots(duration, date) {
     const slots = [];
-    
-    const startHour = 9;
-    const endHour = 17;
-    
-    let current = new Date(selectedDate);
-    current.setHours(startHour, 0, 0, 0);
-    
-    let end = new Date(selectedDate);
-    end.setHours(endHour, 0, 0, 0);
-
-    while (current < end) {
+    const current = new Date(date);
+    current.setHours(START_HOUR, 0, 0, 0);
+    const end = new Date(date);
+    end.setHours(END_HOUR, 0, 0, 0);
+    while (calculateEndTime(current, duration) <= end) {
         slots.push(new Date(current));
-
-        // Move forward by duration (30 or 60 minutes)
         current.setMinutes(current.getMinutes() + Number(duration));
     }
-    
-    return slots
+    return slots;
 }
 
-function formatTime(date) {
-    return date.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-}
-
-function filterAvailableSlots(slots, bookings, selectedDate, duration) {
-    return slots.filter(slot => {
-        const slotStart = new Date(slot);
+function availableSlots(date, duration) {
+    const earliest = Date.now() + MIN_NOTICE_MINUTES * 60000;
+    return generateTimeSlots(duration, date).filter((slotStart) => {
+        if (slotStart.getTime() < earliest) return false;
         const slotEnd = calculateEndTime(slotStart, duration);
-
-        return !bookings.some(booking => {
+        return !bookings.some((booking) => {
             if (!booking.startTime) return false;
-
             const bookingStart = new Date(booking.startTime);
             const bookingEnd = calculateEndTime(bookingStart, booking.duration);
-
-            return (
-                bookingStart.toDateString() === selectedDate.toDateString() &&
-                isOverLapping(slotStart, slotEnd, bookingStart, bookingEnd)
-            );
+            return slotStart < bookingEnd && slotEnd > bookingStart;
         });
     });
 }
 
-function isOverLapping(slotStart, slotEnd, bookingStart, bookingEnd) {
-    return slotStart < bookingEnd && slotEnd > bookingStart
-}
-function renderTimeSlots(slots) {
-    const container = document.getElementById("time-slots");
-    container.innerHTML = "";
-
-    slots.forEach(slot => {
+function showTimeSlots() {
+    const state = formData();
+    day.textContent = state.dayString;
+    dateField.textContent = state.dateString;
+    const slots = selectedDate ? availableSlots(selectedDate, state.duration) : [];
+    slotsHost.innerHTML = "";
+    if (!slots.length) {
+        slotsHost.innerHTML = '<p class="time-slots__empty">No times are left on this day. Please go back and choose another date.</p>';
+        return;
+    }
+    slots.forEach((slot) => {
         const btn = document.createElement("button");
-        
+        btn.type = "button";
         btn.textContent = formatTime(slot);
         btn.classList.add("btn", "time-slot");
         btn.addEventListener("click", () => {
             setFormData({
                 time: slot.toISOString(),
                 timeString: formatTime(slot),
-                timeRange: formatTimeRange(slot, formData().duration)
+                timeRange: formatTimeRange(slot, formData().duration),
             });
-            
-            
-            page[2].classList.remove("active");
-            page[3].classList.add("active");
+            FormFeedback.clearAlert(form);
+            showStep(3);
         });
-        container.appendChild(btn);
+        slotsHost.appendChild(btn);
     });
 }
 
-timeButtons[0].addEventListener("click", () => {
-    page[2].classList.remove("active");
-    page[1].classList.add("active");
+document.querySelector(".time-btn").addEventListener("click", () => showStep(1));
+
+// ---------- step 4: details ----------
+const { EMAIL, PHONE } = FormFeedback.patterns;
+const field = (name) => form.elements[name];
+const referralGroup = form.querySelector(".radio__field");
+
+const validation = FormFeedback.bindValidation(form, () => {
+    const errors = [];
+    const v = (name) => (field(name).value || "").trim();
+    if (v("first-name").length < 2) errors.push({ field: field("first-name"), message: "Please enter your first name." });
+    if (v("last-name").length < 2) errors.push({ field: field("last-name"), message: "Please enter your last name." });
+    if (!v("email")) errors.push({ field: field("email"), message: "Please enter your email address." });
+    else if (!EMAIL.test(v("email"))) errors.push({ field: field("email"), message: "Please enter a valid email address, e.g. name@company.com." });
+    const number = v("number").replace(/\s+/g, "");
+    if (!number) errors.push({ field: field("number"), message: "Please enter your WhatsApp number." });
+    else if (!PHONE.test(number)) errors.push({ field: field("number"), message: "Use digits only, starting with 0 or + (at least 11 digits)." });
+    if (!v("description")) errors.push({ field: field("description"), message: "Please briefly describe your case so we can prepare." });
+    if (!form.querySelector('input[name="referral"]:checked')) errors.push({ field: referralGroup, message: "Please tell us how you heard about us." });
+    return errors;
 });
-
-function calculateEndTime(startTime, duration) {
-    const end = new Date(startTime);
-
-    end.setMinutes(end.getMinutes() + Number(duration));
-
-    return end;
-}
-
-function formatTimeRange(startTime, duration) {
-    const endTime = calculateEndTime(startTime, duration);
-
-    return `${formatTime(startTime)} - ${formatTime(endTime)}`
-}
 
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    FormFeedback.clearAlert(form);
+    if (!validation.check()) return;
 
-    const state = formData();
-    const advisoryFormData = new FormData(form);
+    const v = (name) => (field(name).value || "").trim();
+    const details = {
+        firstName: v("first-name"),
+        lastName: v("last-name"),
+        email: v("email"),
+        number: v("number").replace(/\s+/g, ""),
+        description: v("description"),
+        referral: (form.querySelector('input[name="referral"]:checked') || {}).value || "",
+        referralName: v("referral-name"),
+    };
+    setFormData(details);
+    const bookingData = { ...formData(), ...details };
 
-    const firstName = (advisoryFormData.get("first-name") || "").trim();
-    const lastName = (advisoryFormData.get("last-name") || "").trim();
-    const email = (advisoryFormData.get("email") || "").trim();
-    const number = (advisoryFormData.get("number") || "").trim();
-    const description = (advisoryFormData.get("description") || "").trim();
-    const referral = (advisoryFormData.get("referral") || "").trim();
-    const referralName = (advisoryFormData.get("referral-name") || "").trim();
-    const inputs = form.getElementsByTagName("input");
-
-    let isValid = true;
-    
-    errorStatus.forEach(status => {
-        status.textContent = "";
-    });
-
-
-    if (!referral) {
-        errorStatus[5].textContent = "Please select and option.";
-        isValid = false
-    }
-
-    if (!description) {
-        errorStatus[4].textContent = "Can't be blank.";
-        inputs[4].style.border = "1px solid red";
-        inputs[4].focus();
-        isValid = false
-    } else {
-        inputs[4].style.border = "";
-    }
-    
-    if (!number || number.length < 11 || isNaN(number)) {
-        errorStatus[3].textContent = "Please enter a valid number.";
-        inputs[3].focus();
-        inputs[3].style.border = "1px solid red";
-        isValid = false
-    } else {
-        inputs[3].style.border = "";
-    }
-    
-    if (!email.includes("@")) {
-        errorStatus[2].textContent = "Please enter a valid email.";
-        inputs[2].style.border = "1px solid red";
-        inputs[2].focus();
-        isValid = false
-    } else { 
-        inputs[2].style.border = "";
-    }
-    
-    if (!lastName || lastName.length < 2) {
-        errorStatus[1].textContent = "Last name is required.";
-        inputs[1].style.border = "1px solid red";
-        inputs[1].focus();
-        isValid = false
-    } else {
-        inputs[1].style.border = "";
-    }
-    
-    if (!firstName || firstName.length < 2) {
-        errorStatus[0].textContent = "First name is required.";
-        inputs[0].style.border = "1px solid red";
-        inputs[0].focus();
-        isValid = false
-    } else {
-        inputs[0].style.border = "";
-    }
-    
-    
-
-    if (!isValid) return;
-    
-    setFormData({
-        firstName,
-        lastName,
-        email,
-        number,
-        description,
-        referral,
-        referralName,
-    });
-
-    const bookingData = {
-        ...state,
-        firstName,
-        lastName,
-        email,
-        number,
-        description,
-        referral,
-        referralName,
-    }
-
-    try {
-        const res = await fetch(`${API_URL}/api/advisory/book`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(bookingData)
+    const confirm = (meetLink) => {
+        const s = formData();
+        FormFeedback.showSuccess(form, {
+            title: `You're booked, ${details.firstName}.`,
+            message: `We've sent a confirmation and calendar invitation to ${details.email}.`,
+            details: [
+                ["Session", s.dText || ""],
+                ["Date", `${s.dayString}, ${s.dateString}`],
+                ["Time", s.timeRange || ""],
+            ].concat(meetLink ? [["Video call", "Google Meet (link in your email)"]] : []),
+            action: { label: "Book another session", onClick: startOver },
         });
+    };
 
-        const data = await res.json();
+    // Honeypot: real visitors never fill this hidden field, so don't send.
+    if (v("website")) { confirm(); return; }
 
-        if (res.status === 409 ) {
-            bookingStatus.textContent = "Sorry, this time slot was just booked. Please choose another time.";
-            bookingStatus.style.color = "red";
-            setTimeout(() => {
-                bookingStatus.textContent = "";
-            }, 5_000);
+    FormFeedback.setBusy(submitButton, true, { label: "Booking…" });
+    try {
+        const res = await FormFeedback.postJSON(`${API_URL}/api/advisory/book`, bookingData);
+        FormFeedback.setBusy(submitButton, false);
+        if (res.status === 409) {
+            FormFeedback.showAlert(form, {
+                title: "That time was just taken",
+                message: "Someone booked this slot moments ago. Your details are saved, please pick another time.",
+                actions: [{ label: "Choose another time", onClick: refreshAndChooseTime }],
+            });
+            return;
         }
-        
-        if (!res.ok) {
-            throw new Error(data.message || "something went wrong");
-        }
-        
-        bookingStatus.textContent = "Booking successful.";
-        bookingStatus.style.color = "green";
-        setTimeout(() => {
-            bookingStatus.textContent = "";
-        }, 5_000);
-
+        if (!res.ok) throw new Error((res.data && res.data.message) || "HTTP " + res.status);
+        if (typeof gtag === "function") gtag("event", "advisory_session_booked", { duration: bookingData.duration });
+        // Count this booking as taken straight away.
+        bookings.push({ startTime: bookingData.time, duration: bookingData.duration });
+        confirm(res.data && res.data.booking && res.data.booking.meetLink);
     } catch (err) {
-        console.log(err);
+        FormFeedback.setBusy(submitButton, false);
+        FormFeedback.showAlert(form, {
+            title: "Your session wasn't booked",
+            message: "Please check your connection and try again. If it keeps happening, call us on 09088396002.",
+            actions: [{ label: "Try again", onClick: () => form.requestSubmit() }],
+        });
+        console.error("Booking failed:", err);
     }
 });
 
-formBtn[0].addEventListener("click", () => {
-    page[3].classList.remove("active");
-    page[2].classList.add("active");
-});
+async function refreshAndChooseTime() {
+    FormFeedback.clearAlert(form);
+    try { await loadBookings(); } catch (e) { /* keep what we have */ }
+    updateDisabledDates();
+    showTimeSlots();
+    showStep(2);
+}
+
+function startOver() {
+    const keep = { dText: state.dText, duration: state.duration };
+    state = {};
+    setFormData(keep);
+    form.reset();
+    validation.reset();
+    selectedDate = null;
+    if (picker) picker.clear();
+    updateDisabledDates();
+    showStep(0);
+}
+
+document.querySelector(".form-btn").addEventListener("click", () => showStep(2));
+
+// ---------- formatting ----------
+function calculateEndTime(startTime, duration) {
+    const end = new Date(startTime);
+    end.setMinutes(end.getMinutes() + Number(duration));
+    return end;
+}
+function formatTime(date) {
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+function formatTimeRange(startTime, duration) {
+    return `${formatTime(startTime)} - ${formatTime(calculateEndTime(startTime, duration))}`;
+}
+function formatFullDate(date) {
+    return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+}
+function formatDay(date) {
+    return date.toLocaleDateString("en-US", { weekday: "long" });
+}
 
 function render() {
-    const state = formData();
-
-    durationText.forEach((value) => {
-        value.textContent = state.dText || "";
-    });
-
-    if (state.duration?.includes("60")) {
-        durationIndicator.forEach((indicator) => {
-            indicator.textContent = "1 hr";
-            bodyDuration.textContent = "1 hr";
-        });
-    } else {
-        durationIndicator.forEach((indicator) => {
-            indicator.textContent = "30 min";
-            bodyDuration.textContent = "30 min";
-        });
-    }
-    fullDate.textContent = `${state.timeRange}, ${state.dayString} ${state.dateString}`;
+    const s = formData();
+    durationText.forEach((el) => { el.textContent = s.dText || ""; });
+    const label = String(s.duration || "").includes("60") ? "1 hr" : "30 min";
+    durationIndicator.forEach((el) => { el.textContent = label; });
+    bodyDuration.textContent = label;
+    fullDate.textContent = s.timeRange ? `${s.timeRange}, ${s.dayString} ${s.dateString}` : "";
 }
 
 render();
-
-
+initDatePicker();

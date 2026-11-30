@@ -401,7 +401,6 @@
                             autocomplete="given-name"
                             required
                         />
-                        <span class="error-status"></span>
                     </div>
 
                     <div class="advisory__field">
@@ -416,7 +415,6 @@
                             autocomplete="family-name"
                             required
                         />
-                        <span class="error-status"></span>
                     </div>
                 </div>
 
@@ -432,7 +430,6 @@
                     autocomplete="email"
                     required
                   />
-                  <span class="error-status"></span>
                 </div>
 
                 <div class="advisory__field">
@@ -449,7 +446,6 @@
                     autocomplete="tel"
                     required
                   />
-                  <span class="error-status"></span>
                 </div>
                 
                 <div class="advisory__field">
@@ -463,11 +459,10 @@
                     name="description"
                     required
                     />
-                    <span class="error-status"></span>
                 </div>
 
-                <div class="radio__field">
-                    <p class="advisory__label">How did you hear about us?*</p>
+                <div class="radio__field" role="radiogroup" aria-labelledby="referral-label" data-field-group>
+                    <p class="advisory__label" id="referral-label">How did you hear about us?*</p>
                     <div class="google">
                         <input
                             class="advisory__radio"
@@ -514,7 +509,6 @@
                         <label class="advisory__label" for="x">X (Twitter)</label
                         >
                     </div>
-                  <span class="error-status"></span>
                 </div>
                 
                 <div class="advisory__field">
@@ -538,7 +532,6 @@
                   does not by itself create a solicitor-client relationship.
                 </p>
                 
-                <span class="booking-status"></span>
                 <div class="advisory__actions">
                     <button class="btn btn--primary" type="submit">
                         Schedule an Advisory Session
@@ -557,6 +550,7 @@
     <!-- @include footer -->
     <script src="/vendor/flatpickr-4.6.13/flatpickr.min.js"></script>
     <script src="/javaScript/general.js"></script>
+    <script src="/javaScript/form-feedback.js"></script>
     <script src="/javaScript/advisorySession.js"></script>
 </body>
 </html>

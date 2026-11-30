@@ -539,7 +539,7 @@
 
             <!-- RIGHT COLUMN -->
             <section class="intake__panel" aria-label="Contact form panel">
-              <form class="intake__form">
+              <form class="intake__form" novalidate>
                 <div class="intake__field">
                   <label class="intake__label" for="intake-name"
                     >Full Name</label
@@ -555,7 +555,7 @@
 
                 <div class="intake__field">
                   <label class="intake__label" for="intake-email"
-                    >Email Address</label
+                    >Email Address<span class="intake__required" aria-hidden="true"> *</span></label
                   >
                   <input
                     class="intake__input"
@@ -569,7 +569,7 @@
 
                 <div class="intake__field">
                   <label class="intake__label" for="intake-tel"
-                    >WhatsApp Number</label
+                    >WhatsApp Number<span class="intake__required" aria-hidden="true"> *</span></label
                   >
                   <input
                     class="intake__input"
@@ -610,7 +610,7 @@
 
                 <div class="intake__field">
                   <label class="intake__label" for="intake-message"
-                    >Brief Description</label
+                    >Brief Description<span class="intake__required" aria-hidden="true"> *</span></label
                   >
                   <textarea
                     class="intake__textarea"
@@ -633,7 +633,6 @@
                   </button>
                 </div>
                 
-                <p id="status" class="intake__label" aria-live="polite"></p>
                 <p class="intake__note">
                   By submitting this form, you acknowledge that initial contact
                   does not by itself create a solicitor-client relationship.
@@ -711,6 +710,7 @@
       <!-- FOOTER -->
       <!-- @include footer -->
     <script src="/javaScript/general.js"></script>
+    <script src="/javaScript/form-feedback.js"></script>
     <script src="/javaScript/intake.js"></script>
   </body>
 </html>
