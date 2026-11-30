@@ -89,35 +89,43 @@ At the same time, it provides the business with:
 
 ## 📁 Project Structure  
 
+```
 /project-root
-│
-├── frontend/
-│   ├── jopadconsulting.com
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── backend/
-│   ├── routes/
-│   │   ├── advisoryRoutes.js
-│   │   └── intakeRoutes.js
-│   ├── models/
-│   │   ├── Booking.js
-│   │   └── Intake.js
-│   ├── utils/
-│   │   ├── sendEmail.js
-│   │   └── googleCalendar.js
-│   └── server.js
-│
-├── sitemap.xml
-├── robots.txt
-└── README.md
+├── frontend/                 Website source (plain HTML, CSS, JavaScript)
+│   ├── *.html                Pages (index, insights, testimonials, solutions, advisorySession)
+│   ├── partials/             Shared nav.html, footer.html, head.html (edit once, every page updates)
+│   ├── templates/article.html  Template for every Insights article page
+│   ├── data/solutions.js     Content of the Solutions page
+│   ├── css/  javaScript/  images/  fonts/  vendor/  documents/
+├── build/                    Build step (plain Node, no dependencies)
+│   ├── build.js              Assembles frontend/ into dist/
+│   ├── articles.js           Article pages, Insights cards, sitemap
+│   ├── solutions.js          Renders the Solutions page from data/solutions.js
+│   └── site.config.js        Site-wide settings
+├── backend/                  Express API (bookings, intake, articles)
+└── vercel.json               Build command, redirects, caching
+```
+
+---
+
+## 🧑‍💻 Working on the Site  
+
+| Task | How |
+|---|---|
+| Preview locally | `npm run preview`, then open http://localhost:5050 (needs Node 18+). Offline: `ARTICLES_FILE=articles.json npm run preview` |
+| Change the nav, footer or shared `<head>` | Edit `frontend/partials/*.html` |
+| Publish a new article | Add it to the database (e.g. `backend/seedArticles.js`), then redeploy on Vercel. Each article becomes a page at `/insights/<slug>` and is added to the sitemap |
+| Add an article image | Put it in `frontend/images/insights/`. Optionally add a 960px-wide copy named `name-960.webp` for faster cards |
+| Launch a Solutions practice area | In `frontend/data/solutions.js`, set `status: "available"` and add a `detail` block |
+| Make the Solutions page public | Set `solutionsPageLive: true` in `build/site.config.js` (nav links switch to it and it joins the sitemap) |
+
+The build fails, and Vercel keeps the current site live, if a partial or placeholder is missing or the articles API can't be reached.
 
 ---
 
 ## ⚙️ Deployment  
 
-- Frontend deployed via Vercel  
+- Frontend deployed via Vercel (runs `npm run build`, serves `dist/`)  
 - Backend deployed via Render  
 
 Note:  
