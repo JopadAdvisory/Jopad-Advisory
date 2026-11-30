@@ -5,22 +5,24 @@ const { createMeeting } = require("../utils/googleCalendar");
 const { sendBookingEmails } = require("../utils/sendEmail");
 const Booking = require("../models/Bookings");
 
+// Public fields for the booking calendar. This endpoint needs no login,
+// so it must never return client details (name, email, phone, case notes).
+const PUBLIC_SLOT_FIELDS = { startTime: 1, duration: 1, _id: 0 };
+
 // Get booked slots
 router.get("/booked", async (req, res) => {
     try {
         const { date } = req.query;
-        let bookings;
-
-        if (!date) {
-            bookings = await Booking.find();
-        } else {
-            bookings = await Booking.find({
+        const filter = date
+            ? {
                 startTime: {
                     $gte: new Date(date),
                     $lt: new Date(date + "T23:59:59.999Z")
                 }
-            });
-        }
+            }
+            : {};
+
+        const bookings = await Booking.find(filter, PUBLIC_SLOT_FIELDS).lean();
         res.json(bookings);
     } catch (err) {
         console.log(err);
