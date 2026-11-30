@@ -17,8 +17,6 @@
     "express": "^5.2.1",
     "googleapis": "^171.4.0",
     "mongoose": "^9.4.1",
-    "node-fetch": "^3.3.2",
-    "nodemailer": "^8.0.4",
     "resend": "^6.10.0"
   },
   "devDependencies": {

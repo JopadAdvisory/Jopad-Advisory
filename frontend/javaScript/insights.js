@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             allArticles = articles;
 
-            console.log("Articles:", articles);
             renderArticles(allArticles);
         } catch (err) {
             console.error("Error fetching articles:", err);
@@ -20,13 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     fetchArticles();
 
-    function calculateReadTime(htmlContent) {
-        const text = htmlContent.replace(/<[^>]*>/g, ""); // remove HTML tags
-        const words = text.trim().split(/\s+/).length;
-        const minutes = Math.ceil(words / 180);
-        return `${minutes} min read`;
-    }
- 
     function renderArticles(articles) {
         container.innerHTML = "";
         
@@ -51,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             card.innerHTML = `
             <div class="insight__img"> 
-                <img class="img" loading="lazy" src="${article.images[0]}" alt="${article.title}" class="insight__image"/>
+                <img class="img" loading="lazy" src="${article.images[0]}" alt="${article.title}"/>
             </div>
            
             <div class="insight__header"> 

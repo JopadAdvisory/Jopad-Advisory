@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("slug");
   const track = document.querySelector(".carousel-track");
-  const pageTitle = document.getElementsByTagName("title")[0]; 
   const dotsContainer = document.querySelector(".carousel-dots");
   let resizeTimeout;
 
@@ -197,8 +196,6 @@ document.addEventListener('DOMContentLoaded', function() {
     pdfs.forEach(pdf => {
       pdf.href = article.pdfUrl;
     });
-
-    //pageTitle.innerText = article.title;
 
     date.innerText = `${formattedDate} |`;
 

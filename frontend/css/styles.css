@@ -8,13 +8,9 @@
 
   --fs-display: clamp(2.375rem, calc(1.309rem + 4.737vw), 4.625rem);
   --fs-h2: clamp(1.625rem, calc(1.211rem + 1.842vw), 2.5rem);
-  --fs-h3: clamp(1.125rem, calc(0.947rem + 0.789vw), 1.5rem);
   --fs-body: clamp(0.938rem, calc(0.908rem + 0.132vw), 1rem);
-  --fs-over: clamp(0.688rem, calc(0.658rem + 0.132vw), 0.75rem);
   --fs-lead: clamp(1rem, calc(0.92rem + 0.35vw), 1.25rem);
 
-  --lh-tight: 1.02;
-  --lh-title: 1.1;
   --lh-body: 1.45;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -88,12 +84,10 @@ p {
 /* Typography hooks already in your design */
 .hero__title {
   font-size: var(--fs-display);
-  line-height: var(--lh-tight);
 }
 
 body,
 .hero__subtitle,
-.solutions__subtitle,
 .cred__text,
 .footer__text {
   font-size: var(--fs-lead);
@@ -662,11 +656,6 @@ body,
     padding-right: 1.5rem;
   }
 
-  .cred-band__title {
-
-    white-space: nowrap;
-  }
-
   .cred__lead {
     font-size: 1.02rem;
   }
@@ -693,16 +682,6 @@ body,
   margin: 0 0 24px;
   text-align: left;
   
-}
-
-.solutions-grid__label {
-  margin: 0 0 10px;
-  font-size: 12px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(15, 20, 23, 0.56);
 }
 
 .solutions-grid__title {
@@ -955,10 +934,6 @@ body,
   border-radius: 1.125rem;
   box-shadow: 0 14px 34px rgba(19, 34, 36, 0.06);
 }
-#number-err {
-  color: red;
-  font-size: .75rem;
-}
 .intake__form {
   display: grid;
   gap: 1rem;
@@ -1077,10 +1052,6 @@ body,
     aspect-ratio: 5 / 4;
   }
 
-  .intake__panel {
-    top: 1.5rem;
-  }
-
   .intake__form {
     padding: 2rem;
   }
@@ -1173,17 +1144,6 @@ p.footer__text {
 .footer__link-container a:last-child {
   padding-bottom: 15px;
 }
-.footer__bottom {
-  display: block;
-}
-.con {
-  display: block;
-  margin-bottom: 0.75rem;
-}
-.con a,
-.con p{
-  margin-bottom: -0.75rem;
-}
 .footer__link,
 .footer__text,
 .footer__fine,
@@ -1257,10 +1217,6 @@ p.footer__text {
     display: none;
   }
   
-  .footer__logo-link {
-    margin-bottom: none;
-  }
-  
   .footer__header {
     display: initial;
     border: none;
@@ -1273,11 +1229,7 @@ p.footer__text {
   .footer__link-container a:last-child {
     padding-bottom: initial;
   }
-  
-  .footer__meta {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
+
 }
 
 /* =========================

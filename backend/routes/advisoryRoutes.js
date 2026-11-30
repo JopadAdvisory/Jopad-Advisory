@@ -108,7 +108,7 @@ router.post("/book", async (req, res) => {
         await newBooking.save();
     
     try {
-            const airtableRes = await axios.post("https://api.airtable.com/v0/appfiyT04pNU9buss/Bookings", {
+            await axios.post("https://api.airtable.com/v0/appfiyT04pNU9buss/Bookings", {
                 fields: {
                     "First Name": firstName,
                     "Last Name": lastName,

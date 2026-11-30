@@ -75,9 +75,6 @@ h3 {
   width: 200px;
   margin-bottom: -10px;
 }
-.welcome-header {
-    margin-bottom: 50px;
-}
 .number {
     color: var(--color-headings);
     font-weight: 600;
@@ -262,8 +259,7 @@ h3 {
   height: 1px; 
   overflow: hidden;
 }
-.advisory__input,
-.advisory__textarea {
+.advisory__input {
   width: 100%;
   padding: 0.8rem 0.9rem;
   font: inherit;
@@ -276,21 +272,14 @@ h3 {
     background-color 0.2s ease;
 }
 
-.advisory__input::placeholder,
-.advisory__textarea::placeholder {
+.advisory__input::placeholder {
   color: #7b8a8d;
 }
 
-.advisory__input:focus,
-.advisory__textarea:focus {
+.advisory__input:focus {
   outline: none;
   border-color: rgba(19, 34, 36, 0.3);
   box-shadow: 0 0 0 4px rgba(19, 34, 36, 0.06);
-}
-
-.advisory__textarea {
-  min-height: 10rem;
-  resize: vertical;
 }
 
 .advisory__actions {
