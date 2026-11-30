@@ -33,6 +33,7 @@ const SKIP = new Set(["partials", "templates", "data", "package-lock.json", "sit
 const vars = {
   solutionsHref: config.solutionsPageLive ? "/solutions.html" : "/#solutions",
   solutionsRobots: config.solutionsPageLive ? "index, follow" : "noindex, follow",
+  siteUrl: config.siteUrl,
 };
 
 // ---------- partials ----------

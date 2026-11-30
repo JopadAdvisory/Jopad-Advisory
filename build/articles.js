@@ -177,8 +177,17 @@ function fillTemplate(template, values, where) {
   });
 }
 
+// Share image: the generated card (images/og/articles/<slug>.jpg, made with
+// "npm run og") when it exists, otherwise the article's own photo.
+function ogImageFor(a) {
+  const generated = `/images/og/articles/${a.slug}.jpg`;
+  if (siteRoot && fs.existsSync(path.join(siteRoot, generated))) return { src: generated, width: 1200, height: 630 };
+  return { src: a.image, width: 1600, height: 896 };
+}
+
 /** Render the page for one article. `pageTemplate` already has its includes. */
 function renderArticlePage(pageTemplate, a, all, siteUrl) {
+  const og = ogImageFor(a);
   const others = all.filter((o) => o.slug !== a.slug).slice(0, 5);
   return fillTemplate(
     pageTemplate,
@@ -187,7 +196,9 @@ function renderArticlePage(pageTemplate, a, all, siteUrl) {
       description: esc(a.summary || a.title),
       url: esc(siteUrl + articlePath(a)),
       image: esc(a.image),
-      imageAbsolute: esc(siteUrl + a.image),
+      ogImage: esc(siteUrl + og.src),
+      ogImageWidth: String(og.width),
+      ogImageHeight: String(og.height),
       category: esc(a.category),
       datePublished: a.published.toISOString().slice(0, 10),
       dateModified: a.modified.toISOString().slice(0, 10),
