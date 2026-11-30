@@ -102,10 +102,6 @@
 .feedback {
     font-size: 16px;
 }
-.company-logo1,
-.logo-card1 {
-    display: none;
-}
 
 .testimonial-card-body {
     display: flex;
@@ -176,16 +172,52 @@
   border-bottom: 0;
   padding-bottom: 24px;
 }
+/* Author block. On phones the company logo gets its own row above the
+   author details (so it never squeezes the text); from 768px it sits
+   beside them. */
 .testimonials-card .tfooter {
   margin-top: auto;
-  gap: 16px;
-  align-items: flex-end;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 14px;
   border-top: 2px solid rgba(0, 0, 0, 0.1);
 }
-.testimonials-card .tfooter img,
-.testimonials-card .logo-card1 {
-  flex-shrink: 0;
-  max-width: 120px;
+/* Every logo is the same height, so wide and square marks look balanced. */
+.testimonials-card .company-logo1 {
+  display: block;
+  width: auto;
+  height: 32px;
+  max-width: 140px;
+  object-fit: contain;
+  object-position: left center;
+}
+/* Text wordmark for clients without an image logo (Kogi State). */
+.testimonials-card .logo-card1 .position,
+.testimonials-card .logo-card1 .office {
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+}
+.testimonials-card .logo-card1 .office {
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .testimonials-card .tfooter {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .testimonials-card .tfooter > :last-child {
+    flex-shrink: 0;
+    max-width: 140px;
+  }
+  .testimonials-card .company-logo1 {
+    object-position: right center;
+  }
+  .testimonials-card .logo-card1 {
+    text-align: right;
+  }
 }
 .testimonials-carousel {
   margin-top: 2rem;
@@ -194,15 +226,15 @@
 @media (min-width: 1024px) and (max-width: 1199px) {
   .testimonials-carousel { --carousel-per-view: 2; }
 }
-/* Same author-block height on every card so the divider lines align. */
-.testimonials-card .tfooter { min-height: 10rem; }
-@media (min-width: 700px) {
-  .testimonials-card .tfooter { min-height: 11.75rem; }
+/* Same author-block height on every card so the divider lines align
+   (values measured from the tallest block at each width). */
+.testimonials-card .tfooter { min-height: 14.5rem; }
+@media (min-width: 430px) {
+  .testimonials-card .tfooter { min-height: 11.25rem; }
 }
-
+@media (min-width: 700px) {
+  .testimonials-card .tfooter { min-height: 13.75rem; }
+}
 @media (min-width: 768px) {
-    .company-logo1,
-    .logo-card1 {
-        display: initial;
-    }
+  .testimonials-card .tfooter { min-height: 12.75rem; }
 }
