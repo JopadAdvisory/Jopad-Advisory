@@ -116,13 +116,13 @@
 
       <aside class="solutions-page__hero-aside">
         <div class="solutions-page__aside-label">Practice Areas</div>
-        <div class="solutions-page__aside-count">06</div>
+        <div class="solutions-page__aside-count"><!-- @render solutions-count --></div>
         <p class="solutions-page__aside-text">
           Structured advisory across licensing, compliance, governance, contracts, investigations, and data protection — engaged independently or in sequence.
         </p>
         <div class="solutions-page__aside-divider">
           <div class="solutions-page__aside-label">Fully Developed</div>
-          <div class="solutions-page__aside-highlight">Regulator Engagement &amp; Investigations</div>
+          <div class="solutions-page__aside-highlight"><!-- @render solutions-developed --></div>
         </div>
       </aside>
     </div>
@@ -144,14 +144,19 @@
         </p>
       </div>
       <div class="solutions-page__two-col-right">
-        <ul class="solutions-page__directory-list" id="directoryList"></ul>
+        <ul class="solutions-page__directory-list" id="directoryList">
+<!-- @render solutions-directory -->
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
 <!-- CATEGORY SECTIONS -->
-<div id="categorySections"></div>
+<!-- Practice areas: content in frontend/data/solutions.js -->
+<div id="categorySections">
+<!-- @render solutions-categories -->
+</div>
 
 <!-- TIMELINE -->
 <section class="solutions-page__timeline">
@@ -166,7 +171,9 @@
         Every engagement is executed against the same structured path — designed for defensibility, clarity, and regulator-ready outcomes.
       </p>
     </div>
-    <ol class="solutions-page__timeline-grid" id="timelineList"></ol>
+    <ol class="solutions-page__timeline-grid" id="timelineList">
+<!-- @render solutions-timeline -->
+    </ol>
   </div>
 </section>
 
@@ -182,7 +189,9 @@
         <h2 class="solutions-page__heading">Considered work,<br />not volume advice.</h2>
       </div>
       <div class="solutions-page__two-col-right">
-        <dl class="solutions-page__why-grid" id="whyList"></dl>
+        <dl class="solutions-page__why-grid" id="whyList">
+<!-- @render solutions-why -->
+        </dl>
       </div>
     </div>
   </div>
@@ -200,7 +209,9 @@
         <h2 class="solutions-page__heading">Considered questions,<br />considered answers.</h2>
       </div>
       <div class="solutions-page__two-col-right">
-        <ul class="solutions-page__faq-list" id="faqList"></ul>
+        <ul class="solutions-page__faq-list" id="faqList">
+<!-- @render solutions-faq -->
+        </ul>
       </div>
     </div>
   </div>

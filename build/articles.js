@@ -10,6 +10,21 @@
  * For local/offline builds: ARTICLES_FILE=path/to/articles.json npm run build
  */
 const fs = require("fs");
+const path = require("path");
+
+// frontend/ folder, used to find card-sized image versions (e.g. 1-960.webp).
+let siteRoot = null;
+function setSiteRoot(dir) { siteRoot = dir; }
+
+// Smaller card image if one exists next to the original: images/insights/1.webp
+// -> images/insights/1-960.webp. New images without one just use the original.
+function cardImage(image) {
+  const thumb = image.replace(/(\.[a-z]+)$/i, "-960$1");
+  if (siteRoot && thumb !== image && fs.existsSync(path.join(siteRoot, thumb))) {
+    return { src: thumb, srcset: `${thumb} 960w, ${image} 1600w` };
+  }
+  return { src: image, srcset: "" };
+}
 
 // ---------- loading ----------
 async function loadArticles(apiUrl) {
@@ -88,7 +103,8 @@ const articlePath = (a) => `/insights/${a.slug}`;
  * The title link stretches over the whole card (see .insight__link in
  * insights.css), so the card is clickable without nesting links.
  */
-function insightCard(a, { extraClass = "" } = {}) {
+function insightCard(a, { extraClass = "", eager = false } = {}) {
+  const img = cardImage(a.image);
   const search = [a.title, a.summary, a.category, ...a.keywords].join(" ").toLowerCase();
   const pdf = a.pdfUrl
     ? `
@@ -100,7 +116,7 @@ function insightCard(a, { extraClass = "" } = {}) {
   return `
 <article class="insight__card solutions-grid__card${extraClass ? " " + extraClass : ""}" data-category="${esc(a.category)}" data-search="${esc(search)}">
   <div class="insight__img">
-    <img class="img" loading="lazy" decoding="async" src="${esc(a.image)}" alt="" />
+    <img class="img" ${eager ? "" : 'loading="lazy" '}decoding="async" src="${esc(img.src)}"${img.srcset ? ` srcset="${esc(img.srcset)}" sizes="(min-width: 1024px) 360px, (min-width: 700px) 50vw, 100vw"` : ""} alt="" />
   </div>
   <div class="insight__body">
     <div class="insight__header">
@@ -187,7 +203,8 @@ function renderArticlePage(pageTemplate, a, all, siteUrl) {
 }
 
 function renderGrid(all) {
-  return all.map((a) => insightCard(a)).join("\n");
+  // The first card is visible straight away, so don't lazy-load it.
+  return all.map((a, i) => insightCard(a, { eager: i < 1 })).join("\n");
 }
 
-module.exports = { loadArticles, renderArticlePage, renderGrid, articlePath, esc };
+module.exports = { loadArticles, renderArticlePage, renderGrid, articlePath, esc, setSiteRoot };

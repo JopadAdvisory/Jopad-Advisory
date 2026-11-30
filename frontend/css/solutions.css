@@ -1,3 +1,8 @@
+/*
+ * Solutions page styles (solutions.html). Content is generated from
+ * frontend/data/solutions.js by the build; class names follow the
+ * solutions-page__* pattern used in build/solutions.js.
+ */
 
 :root {
   --background: oklch(0.995 0.002 250);
@@ -55,7 +60,6 @@ button { font: inherit; }
   cursor: pointer;
 }
 .solution-btn__arrow { display: inline-block; transition: transform .2s; }
-.solution-btn:hover .btn__arrow { transform: translateX(4px); }
 .solution-btn--primary, .solution-btn--cta-primary { background: var(--ink); color: var(--primary-foreground); }
 .solution-btn--primary:hover, .solution-btn--cta-primary:hover  { background: color-mix(in oklab, var(--ink) 90%, transparent); }
 .solution-btn--ghost { border-color: color-mix(in oklab, var(--ink) 20%, transparent); color: var(--ink); }
@@ -523,7 +527,6 @@ button { font: inherit; }
    FAQ
    ========================================================= */
 .solutions-page__faq { border-top: 1px solid var(--hairline); background: var(--background); }
-/* .solutions-page__faq-list { border-top: 1px solid var(--hairline); } */
 .solutions-page__faq-item:not(:last-child) { border-bottom: 1px solid var(--hairline); }
 .solutions-page__faq-trigger {
   display: flex; width: 100%; align-items: center; justify-content: space-between;

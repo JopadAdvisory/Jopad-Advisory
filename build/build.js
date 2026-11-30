@@ -22,12 +22,13 @@ const fs = require("fs");
 const path = require("path");
 const config = require("./site.config");
 const articles = require("./articles");
+const solutions = require("./solutions");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "frontend");
 const OUT = path.join(ROOT, "dist");
 const PARTIALS = path.join(SRC, "partials");
-const SKIP = new Set(["partials", "templates", "package-lock.json", "sitemap.xml"]);
+const SKIP = new Set(["partials", "templates", "data", "package-lock.json", "sitemap.xml"]);
 
 const vars = {
   solutionsHref: config.solutionsPageLive ? "/solutions.html" : "/#solutions",
@@ -66,10 +67,16 @@ function renderIncludes(html, where) {
 }
 
 let articleList = [];
+let renderers = {};
 
 function processPage(html, where) {
   let out = fillPlaceholders(renderIncludes(html, where), {}, where);
   out = out.replace(/^[ \t]*<!--\s*@articles-grid\s*-->[ \t]*$/m, () => articles.renderGrid(articleList));
+  // Content sections rendered from data files, e.g. <!-- @render solutions-faq -->
+  out = out.replace(/<!--\s*@render\s+([\w-]+)\s*-->/g, (m, name) => {
+    if (!renderers[name]) throw new Error(`Unknown renderer "${name}" in ${where}`);
+    return renderers[name]();
+  });
   const leftover = out.match(/<!--\s*@include[^>]*-->|\{\{[^}]*\}\}/);
   if (leftover) throw new Error(`Unprocessed marker in ${where}: ${leftover[0]}`);
   return out;
@@ -125,6 +132,8 @@ function writeSitemap() {
 async function main() {
   const started = Date.now();
   articleList = await articles.loadArticles(config.apiUrl);
+  renderers = solutions.load(SRC);
+  articles.setSiteRoot(SRC);
   fs.rmSync(OUT, { recursive: true, force: true });
   copyDir(SRC, OUT);
   buildArticles();
