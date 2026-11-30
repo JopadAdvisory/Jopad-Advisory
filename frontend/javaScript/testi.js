@@ -18,13 +18,14 @@ cards = [...document.querySelectorAll(".testimonials-card")];
 let currentIndex = 1;
 let autoScroll;
 
-// Wait for layout
-window.addEventListener("load", () => {
-    jumpToCard(currentIndex, false);
-    createDots();
-    updateDots(0);
-    startAutoScroll();
-});
+// Position on the first real card straight away, then reveal the carousel.
+// It stays hidden until now (see testimonials.css) so this initial scroll is
+// never visible or counted as a layout shift.
+jumpToCard(currentIndex, false);
+createDots();
+updateDots(0);
+requestAnimationFrame(() => container.classList.add("is-ready"));
+window.addEventListener("load", startAutoScroll);
 
 function cardPosition(index) {
     const card = cards[index];
@@ -38,7 +39,9 @@ function cardPosition(index) {
 function jumpToCard(index, smooth = true) {
     container.scrollTo({
         left: cardPosition(index),
-        behavior: smooth ? "smooth" : "auto",
+        // "auto" would follow the CSS scroll-behavior (smooth), so non-smooth
+        // jumps must be explicitly instant.
+        behavior: smooth ? "smooth" : "instant",
     });
 
     currentIndex = index;
@@ -54,7 +57,9 @@ function createDots() {
 
     for (let i = 0; i < cards.length - 2; i++) {
         const dot = document.createElement("button");
+        dot.type = "button";
         dot.className = "testimonials__dot";
+        dot.setAttribute("aria-label", `Show testimonial ${i + 1}`);
 
         dot.addEventListener("click", () => {
             currentIndex = i + 1;

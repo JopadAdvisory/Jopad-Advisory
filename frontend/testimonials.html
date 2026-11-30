@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");</script>
 
   <meta
     name="viewport"
@@ -28,13 +29,8 @@
   >
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
 
   <!-- CSS -->
   <link rel="stylesheet" href="./css/normalize.css">
@@ -110,7 +106,9 @@
             <a class="brand" href="/" aria-label="JOPAD Home">
               <img
                 class="brand__name"
-                src="images/jopad-advisory-optimized.webp"
+                src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                 alt="JOPAD"
               />
             </a>
@@ -119,8 +117,8 @@
             <label
               class="nav-toggle-label"
               for="nav-toggle"
-              aria-label="Open menu"
             >
+              <span class="sr-only">Open menu</span>
               <span class="nav-toggle-icon" aria-hidden="true"></span>
             </label>
 
@@ -131,9 +129,7 @@
                   <label
                     class="nav__panel-close"
                     for="nav-toggle"
-                    aria-label="Close menu"
-                  >✕</label
-                  >
+                  ><span class="sr-only">Close menu</span><span aria-hidden="true">✕</span></label>
                 </div>
 
                 <a class="nav__link" href="/">Home</a>
@@ -213,7 +209,7 @@
                                 </div>
                             </div>
                             <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/softswiss.png" alt="company-logo">
+                                <img class="company-logo company-logo1" src="images/testimonial/softswiss-300.webp" width="300" height="86" alt="company-logo">
                             </div>
                         </footer>
                     </article>
@@ -290,7 +286,7 @@
                                 </div>
                             </div>
                             <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/Whisper.png" alt="company-logo">
+                                <img class="company-logo company-logo1" src="images/testimonial/Whisper.png" width="152" height="51" alt="company-logo">
                             </div>
                         </footer>
                     </article>
@@ -326,7 +322,7 @@
                                 </div>
                             </div>
                             <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/square.png" alt="company-logo">
+                                <img class="company-logo company-logo1" src="images/testimonial/square.webp" width="360" height="114" alt="company-logo">
                             </div>
                         </footer>
                     </article>
@@ -363,7 +359,7 @@
                                 </div>
                             </div>
                             <div>
-                                <img class="company-logo company-logo1" src="images/testimonial/n1.svg" alt="company-logo">
+                                <img class="company-logo company-logo1" src="images/testimonial/n1.svg" width="500" height="271" alt="company-logo">
                             </div>
                         </footer>
                     </article>
@@ -386,19 +382,19 @@
 
                 <div class="logo-con">
                     <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/n1.svg" alt="n1 logo">
+                        <img class="company-logo" src="images/testimonial/n1.svg" width="500" height="271" alt="n1 logo">
                     </div>
 
                     <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/softswiss.png" alt="softswiss logo">
+                        <img class="company-logo" src="images/testimonial/softswiss-300.webp" width="300" height="86" alt="softswiss logo">
                     </div>
 
                     <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/square.png" alt="square meters space limited logo">
+                        <img class="company-logo" src="images/testimonial/square.webp" width="360" height="114" alt="square meters space limited logo">
                     </div>
 
                     <div class="logo-card">
-                        <img class="company-logo" src="images/testimonial/Whisper.png" alt="whisperkonnect logo">
+                        <img class="company-logo" src="images/testimonial/Whisper.png" width="152" height="51" alt="whisperkonnect logo">
                     </div>
 
                     <div class="logo-card">
@@ -446,7 +442,9 @@
                 <a class="footer__logo-link" href="/" aria-label="JOPAD Home">
                 <img
                     class="footer__logo"
-                    src="images/jopad-advisory-optimized.webp"
+                    src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                     alt="JOPAD"
                 />
                 </a>

@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             card.classList.add("insight__card");
             card.classList.add("solutions-grid__card");
-            card.href = `/frontend/article.html?slug=${article.slug}`;
+            card.href = `/article.html?slug=${article.slug}`;
 
             card.innerHTML = `
             <div class="insight__img"> 
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p class="insight__summary solutions-grid__card-text">${article.summary}</p>
 
                 <div class="insight__actions">
-                    <a href="/frontend/article.html?slug=${article.slug}" class="nav__link read-btn">
+                    <a href="/article.html?slug=${article.slug}" class="nav__link read-btn">
                         Read More →
                     </a>
 

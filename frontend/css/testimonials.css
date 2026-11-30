@@ -120,6 +120,16 @@
 .feedback {
     font-size: 16px;
 }
+/* Hidden until testi.js has positioned the carousel (it adds .is-ready), so
+   the initial scroll is not a visible jump or a layout shift. Only applies
+   when JavaScript runs (html.js); revealed after 2s anyway as a fallback. */
+.js .testimonials-container:not(.is-ready) {
+    visibility: hidden;
+    animation: testimonials-reveal 0s 2s forwards;
+}
+@keyframes testimonials-reveal {
+    to { visibility: visible; }
+}
 .testimonials-container::-webkit-scrollbar {
     display: none;
 }
@@ -205,6 +215,7 @@
 }
 .company-logo {
     width: 150px;
+    height: auto;
     transition: all .4s ease;
 }
 .star {

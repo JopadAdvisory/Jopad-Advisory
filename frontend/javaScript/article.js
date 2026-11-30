@@ -273,8 +273,10 @@ document.addEventListener('DOMContentLoaded', function() {
     dotsContainer.innerHTML = "";
 
     for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement("span");
+      const dot = document.createElement("button");
+      dot.type = "button";
       dot.classList.add("dot");
+      dot.setAttribute("aria-label", `Show more insights, page ${i + 1}`);
 
       if (i === 0) dot.classList.add("active");
 

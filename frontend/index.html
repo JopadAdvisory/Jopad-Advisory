@@ -207,24 +207,13 @@
 
 
   <!-- ==============================
-       PERFORMANCE / GOOGLE FONTS
+       PERFORMANCE / FONT PRELOAD
   =============================== -->
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  />
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/images/hero-architecture.webp" as="image" type="image/webp" fetchpriority="high" />
 
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  />
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
 
 
   <!-- ==============================
@@ -328,7 +317,9 @@
             <a class="brand" href="/" aria-label="JOPAD Home">
               <img
                 class="brand__name"
-                src="images/jopad-advisory-optimized.webp"
+                src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                 alt="JOPAD"
               />
             </a>
@@ -337,8 +328,8 @@
             <label
               class="nav-toggle-label"
               for="nav-toggle"
-              aria-label="Open menu"
             >
+              <span class="sr-only">Open menu</span>
               <span class="nav-toggle-icon" aria-hidden="true"></span>
             </label>
 
@@ -349,9 +340,7 @@
                   <label
                     class="nav__panel-close"
                     for="nav-toggle"
-                    aria-label="Close menu"
-                  >✕</label
-                  >
+                  ><span class="sr-only">Close menu</span><span aria-hidden="true">✕</span></label>
                 </div>
 
                 <a class="nav__link" href="/">Home</a>
@@ -648,7 +637,11 @@
               <figure class="intake__media">
                 <img
                   class="intake__image"
-                  src="images/intake-image.webp"
+                  src="images/intake-image-1152.webp"
+                  srcset="images/intake-image-768.webp 768w, images/intake-image-1152.webp 1152w, images/intake-image.webp 1536w"
+                  sizes="(min-width: 64rem) 560px, calc(100vw - 32px)"
+                  width="1536"
+                  height="1024"
                   alt="Professional advisory workspace with documents, laptop, and desk lamp"
                   loading="lazy"
                 />
@@ -837,7 +830,11 @@
             <figure class="about-snippet__media">
               <img
                 class="about-snippet__image"
-                src="images/about-image.webp"
+                src="images/about-image-1152.webp"
+                srcset="images/about-image-768.webp 768w, images/about-image-1152.webp 1152w, images/about-image.webp 1536w"
+                sizes="(min-width: 64rem) 544px, calc(100vw - 32px)"
+                width="1536"
+                height="1024"
                 alt="Modern glass conference setting reflecting clarity, professionalism, and structured advisory work"
                 loading="lazy"
               />
@@ -859,7 +856,9 @@
               <a class="footer__logo-link" href="/#about" aria-label="JOPAD Home">
                 <img
                   class="footer__logo"
-                  src="images/jopad-advisory-optimized.webp"
+                  src="images/jopad-advisory-logo-320.webp"
+                width="320"
+                height="129"
                   alt="JOPAD"
                 />
               </a>
